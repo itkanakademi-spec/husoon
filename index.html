@@ -98,6 +98,16 @@ input,select{font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;borde
 .player{position:fixed;inset-inline:0;bottom:0;z-index:9;background:var(--deep);color:#f3efe2;padding:10px max(4vw,12px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;box-shadow:0 -4px 18px #0004}
 .player[hidden]{display:none}.player audio{flex:1 1 260px;min-width:0;height:40px}.player b{font-family:Amiri,serif;font-size:19px}.player label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px}.player input{min-height:0;width:20px;height:20px}
 body.playing main{padding-bottom:120px}
+.qbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,4vw,28px);margin:10px 0}
+.qv{direction:rtl;text-align:center;font:clamp(22px,5.4vw,28px)/2.1 "Amiri Quran","Amiri",serif;margin:6px 0}
+.qv .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--gold);color:var(--gold)}
+.qans{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.opts .btn{justify-content:center;font:22px/1.6 "Amiri Quran","Amiri",serif;min-height:52px}
+.opts .btn.good{background:#2e7d5b;border-color:#2e7d5b;color:#fff}.opts .btn.badc{background:#a8432f;border-color:#a8432f;color:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px}.chk label{display:flex;gap:6px;align-items:center;font-weight:400}.chk input{min-height:0;width:20px;height:20px}
+.score{font:700 clamp(30px,7vw,44px)/1.1 Amiri,serif;color:var(--green)}
+.qbar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold)}
 .today-tag{background:var(--gold);color:#1a1307;border-radius:8px;padding:2px 8px;font-weight:600;font-size:13px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute)}.fort{font-size:11px}.fort svg{height:62px}}
 @media(prefers-reduced-motion:reduce){.bar i,.ay{transition:none}}
@@ -116,6 +126,7 @@ body.playing main{padding-bottom:120px}
 <section class="view on" id="v-today"></section>
 <section class="view" id="v-week"></section>
 <section class="view" id="v-mushaf"></section>
+<section class="view" id="v-test"></section>
 <section class="view method" id="v-method"></section>
 <section class="view" id="v-settings"></section>
 </div></main>
@@ -126,12 +137,16 @@ const M={"first":[1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
 const SN=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 const ST=["Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide","En'âm","A'râf","Enfâl","Tevbe","Yûnus","Hûd","Yûsuf","Ra'd","İbrâhîm","Hicr","Nahl","İsrâ","Kehf","Meryem","Tâhâ","Enbiyâ","Hac","Mü'minûn","Nûr","Furkân","Şuarâ","Neml","Kasas","Ankebût","Rûm","Lokmân","Secde","Ahzâb","Sebe'","Fâtır","Yâsîn","Sâffât","Sâd","Zümer","Mü'min","Fussilet","Şûrâ","Zuhruf","Duhân","Câsiye","Ahkâf","Muhammed","Fetih","Hucurât","Kâf","Zâriyât","Tûr","Necm","Kamer","Rahmân","Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine","Saf","Cuma","Münâfikûn","Teğâbün","Talâk","Tahrîm","Mülk","Kalem","Hâkka","Meâric","Nûh","Cin","Müzzemmil","Müddessir","Kıyâmet","İnsân","Mürselât","Nebe'","Nâziât","Abese","Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc","Târık","A'lâ","Gâşiye","Fecr","Beled","Şems","Leyl","Duhâ","İnşirâh","Tîn","Alak","Kadir","Beyyine","Zilzâl","Âdiyât","Kâria","Tekâsür","Asr","Hümeze","Fîl","Kureyş","Mâûn","Kevser","Kâfirûn","Nasr","Tebbet","İhlâs","Felak","Nâs"];
 const SA=true;
-const REC={ayman:19,wadie:136};
-const MP3={ayman:"https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/",wadie:"https://cdn.mp3quran.net/audio/wadee-yamani/r1/"};
+const REC={ayman:19,wadie:136,minshawi:111};
+const MP3={ayman:"https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/",wadie:"https://cdn.mp3quran.net/audio/wadee-yamani/r1/",minshawi:"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/"};
 const SA_AR=SA?"التقدم محفوظ في هذا المتصفح بلا مدة محددة؛ خذ نسخة احتياطية من الإعدادات.":"التقدم محفوظ على هذا الجهاز فقط.",SA_TR=SA?"İlerlemen bu tarayıcıda süresiz kayıtlı; ayarlardan yedek al.":"İlerlemen yalnızca bu cihazda kayıtlı.";
 const L={
 ar:{dir:"rtl",title:"الحصون الخمسة",sub:"برنامجك اليومي لحفظ القرآن الكريم على طريقة د. سعيد أبو العلا حمزة",
-tabs:{today:"اليوم",week:"الأسبوع",mushaf:"المصحف",method:"الطريقة",settings:"الإعدادات"},
+tabs:{today:"اليوم",week:"الأسبوع",mushaf:"المصحف",test:"السَّبر",method:"الطريقة",settings:"الإعدادات"},
+ts:{h:"اختبار الحفظ (السَّبر)",scope:"من أين الأسئلة؟",mem:"كل ما حفظته",near:"آخر ٢٠ صفحة حفظتها",range:"نطاق صفحات أحدده",from:"من صفحة",to:"إلى صفحة",count:"عدد الأسئلة",types:"أنواع الأسئلة",ty:{complete:"أكمل الآية",blank:"املأ الفراغ",next:"الآية التالية",prev:"الآية السابقة",surah:"من أي سورة؟"},
+q:{complete:"أكمل الآية:",blank:"اختر الكلمة الناقصة:",next:"اقرأ الآية التي بعد هذه الآية:",prev:"اقرأ الآية التي قبل هذه الآية:",surah:"من أي سورة هذه الآية؟"},
+start:"ابدأ الاختبار",reveal:"أظهر الجواب",right:"أصبت ✓",wrong:"أخطأت ✗",nextQ:"السؤال التالي",finish:"عرض النتيجة",ok:"إجابة صحيحة ✓",bad:"الإجابة الصحيحة:",of:(i,n)=>`السؤال ${i} من ${n}`,
+result:(s,n)=>`نتيجتك: ${s} من ${n}`,review:"صفحات تحتاج مراجعة:",again:"اختبار جديد",none:"لا أخطاء، بارك الله فيك.",empty:"لا توجد صفحات محفوظة بعد في هذا الاختيار. اختر «نطاق صفحات أحدده» لتختبر نفسك في أي موضع.",notypes:"اختر نوعًا واحدًا على الأقل من الأسئلة.",hist:"آخر الاختبارات",self:"سمّع الجواب من حفظك أولًا، ثم اكشفه وقيّم نفسك بصدق.",loading:"جارٍ تحميل المصحف…"},
 days:["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],
 forts:["القراءة والاستماع","التحضير","مراجعة البعيد","مراجعة القريب","الحفظ الجديد"],
 fortN:["الحصن الأول","الحصن الثاني","الحصن الثالث","الحصن الرابع","الحصن الخامس"],
@@ -144,11 +159,15 @@ hist:(n,d)=>`أيام مسجّلة: ${n} · آخرها ${d}`,prog:(n,t,j)=>`حف
 sync:{cloud:"التقدم محفوظ في حسابك على Claude، ويظهر على أي جهاز تفتح منه الصفحة.",local:SA_AR,saving:"جارٍ الحفظ…",err:"تعذّر الحفظ في حسابك الآن؛ التقدم محفوظ على هذا الجهاز وسيُعاد المحاولة."},
 setup:"ابدأ بضبط الإعدادات أولًا.",
 week:{h:"جدول الأسبوع",s:"أرقام صفحات مصحف المدينة",c:["اليوم","الحفظ الجديد","مراجعة القريب","مراجعة البعيد","التحضير الليلي"],note:"الجدول يفترض أنك تحفظ كل يوم دون انقطاع. أسبوع الكتاب يبدأ السبت؛ وكل يوم من أيام الأسبوع «أنبوبة» لمراجعة البعيد تتسع لـ٤٠ صفحة. إذا زاد البعيد عن ٢٨٠ صفحة، يقسّمه البرنامج بالتساوي على الأيام السبعة."},
-mu:{prev:"السابقة",next:"التالية",go:"اذهب",page:"صفحة",juz:"الجزء",test:"اختبر نفسك",taf:"التفسير",tafOff:"إخفاء التفسير",tafH:"التفسير",tafAr:"التفسير الميسر (عربي)",tafTr:"المختصر في التفسير (تركي)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: مركز تفسير للدراسات القرآنية، الترجمة التركية (من QuranEnc عبر مكتبة QUL لدى Tarteel).",tafIntro:"عن السورة",tafLoading:"جارٍ تحميل التفسير…",tafErr:"تعذّر تحميل التفسير. حاول مرة أخرى.",tafHint:"اضغط على أي آية في المصحف لتنتقل إلى تفسيرها.",tafSrc:"التفسير الميسر: نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف (النص من مكتبة QUL لدى Tarteel).",testOff:"أظهر الآيات",testHint:"الآيات مخفية: اضغط على الآية لتظهر، وسمّع من حفظك قبل أن تكشفها.",today:"صفحة اليوم",audio:"الاستماع",loop:"تكرار السورة",audioNoteSA:"التسجيل من موقع mp3quran.net. أيمن سويد: المصحف المعلم؛ وديع اليمني: المصحف المرتل.",audioNote:"يُفتح التسجيل في موقع surahquran.com في نافذة جديدة؛ هذه الصفحة لا تسمح بتشغيل الصوت من مواقع أخرى داخلها.",loading:"جارٍ تحميل المصحف…",err:"تعذّر تحميل المصحف. أعد فتح الصفحة.",src:"نص المصحف: الرسم العثماني برواية حفص (من موسوعة القرآن الكريم QuranEnc)، مقسّم على صفحات مصحف المدينة. الخط: Amiri Quran."},
-rec:{ayman:"أيمن سويد",wadie:"وديع اليمني"},
-set:{order:"ترتيب الحفظ",fwd:"من البداية إلى آخر المصحف (كما في الكتاب)",back:"الأجزاء الأخيرة أولًا",k:"عدد الأجزاء الأخيرة التي تبدأ بها",kh:"مثلًا ٥: الأجزاء ٣٠ ثم ٢٩ ثم ٢٨ ثم ٢٧ ثم ٢٦",inner:"داخل كل جزء",end:"من آخر الجزء (السور القصيرة أولًا)",beg:"من أول الجزء",start:"صفحة البداية للحفظ من الأول",starth:"في الترتيب الثاني تكمل منها بعد الأجزاء الأخيرة. الكتاب يبدأ من الصفحة ٣.",n:"عدد الصفحات التي حفظتها حتى الآن بهذا الترتيب",nh:"اكتب ٠ إن كنت تبدأ اليوم. تغيير الترتيب يغيّر الصفحات التي تُحسب محفوظة.",ppd:"مقدار الحفظ اليومي",p1:"صفحة واحدة (كما في الكتاب)",p2:"صفحتان",rj:"القراءة المستمرة يوميًا",r2:"جزآن (ختمة كل نصف شهر)",r1:"جزء واحد (ختمة كل شهر)",rp:"تبدأ قراءتك اليوم من الجزء",hp:"يبدأ استماعك اليوم من الحزب",rec:"القارئ",g1:"الحفظ",g2:"القراءة والاستماع",save:"حفظ الإعدادات",reset:"مسح كل التقدم",sure:"اضغط مرة أخرى للتأكيد",resetMsg:"سيُمسح كل التقدم المسجل.",resetDone:"تم المسح.",saved:"حُفظت الإعدادات.",bk:"نسخة احتياطية",bkH:"تقدمك محفوظ في هذا المتصفح. احفظ نسخة في ملف بين حين وآخر، وتقدر ترجعها هنا أو على جهاز آخر.",bkSave:"حفظ نسخة في ملف",bkLoad:"استرجاع من ملف",bkSaved:"تم تنزيل الملف.",bkErr:"هذا الملف ليس نسخة صحيحة من البرنامج.",preview:(a,b,c)=>`ترتيبك: تبدأ بـ ${a}، ثم ${b}… المجموع ${c} صفحة.`}},
+mu:{prev:"السابقة",next:"التالية",go:"اذهب",page:"صفحة",juz:"الجزء",test:"اختبر نفسك",taf:"التفسير",tafOff:"إخفاء التفسير",tafH:"التفسير",tafAr:"التفسير الميسر (عربي)",tafTr:"المختصر في التفسير (تركي)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: مركز تفسير للدراسات القرآنية، الترجمة التركية (من QuranEnc عبر مكتبة QUL لدى Tarteel).",tafIntro:"عن السورة",tafLoading:"جارٍ تحميل التفسير…",tafErr:"تعذّر تحميل التفسير. حاول مرة أخرى.",tafHint:"اضغط على أي آية في المصحف لتنتقل إلى تفسيرها.",tafSrc:"التفسير الميسر: نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف (النص من مكتبة QUL لدى Tarteel).",testOff:"أظهر الآيات",testHint:"الآيات مخفية: اضغط على الآية لتظهر، وسمّع من حفظك قبل أن تكشفها.",today:"صفحة اليوم",audio:"الاستماع",loop:"تكرار السورة",audioNoteSA:"التسجيل من موقع mp3quran.net. أيمن سويد: المصحف المعلم؛ وديع اليمني والمنشاوي: المصحف المرتل.",audioNote:"يُفتح التسجيل في موقع surahquran.com في نافذة جديدة؛ هذه الصفحة لا تسمح بتشغيل الصوت من مواقع أخرى داخلها.",loading:"جارٍ تحميل المصحف…",err:"تعذّر تحميل المصحف. أعد فتح الصفحة.",src:"نص المصحف: الرسم العثماني برواية حفص (من موسوعة القرآن الكريم QuranEnc)، مقسّم على صفحات مصحف المدينة. الخط: Amiri Quran."},
+rec:{ayman:"أيمن سويد",wadie:"وديع اليمني",minshawi:"محمد صديق المنشاوي"},h:["النصف الأول من","النصف الثاني من"],hs:["(النصف ١)","(النصف ٢)"],
+set:{order:"ترتيب الحفظ",fwd:"من البداية إلى آخر المصحف (كما في الكتاب)",back:"الأجزاء الأخيرة أولًا",k:"عدد الأجزاء الأخيرة التي تبدأ بها",kh:"مثلًا ٥: الأجزاء ٣٠ ثم ٢٩ ثم ٢٨ ثم ٢٧ ثم ٢٦",inner:"داخل كل جزء",end:"من آخر الجزء (السور القصيرة أولًا)",beg:"من أول الجزء",start:"صفحة البداية للحفظ من الأول",starth:"في الترتيب الثاني تكمل منها بعد الأجزاء الأخيرة. الكتاب يبدأ من الصفحة ٣.",n:"عدد الصفحات التي حفظتها حتى الآن بهذا الترتيب",nh:"اكتب ٠ إن كنت تبدأ اليوم. تغيير الترتيب يغيّر الصفحات التي تُحسب محفوظة.",ppd:"مقدار الحفظ اليومي",ph:"نصف وجه (نصف صفحة)",p1:"صفحة واحدة (كما في الكتاب)",p2:"صفحتان",rj:"القراءة المستمرة يوميًا",r2:"جزآن (ختمة كل نصف شهر)",r1:"جزء واحد (ختمة كل شهر)",rp:"تبدأ قراءتك اليوم من الجزء",hp:"يبدأ استماعك اليوم من الحزب",rec:"القارئ",g1:"الحفظ",g2:"القراءة والاستماع",save:"حفظ الإعدادات",reset:"مسح كل التقدم",sure:"اضغط مرة أخرى للتأكيد",resetMsg:"سيُمسح كل التقدم المسجل.",resetDone:"تم المسح.",saved:"حُفظت الإعدادات.",bk:"نسخة احتياطية",bkH:"تقدمك محفوظ في هذا المتصفح. احفظ نسخة في ملف بين حين وآخر، وتقدر ترجعها هنا أو على جهاز آخر.",bkSave:"حفظ نسخة في ملف",bkLoad:"استرجاع من ملف",bkSaved:"تم تنزيل الملف.",bkErr:"هذا الملف ليس نسخة صحيحة من البرنامج.",preview:(a,b,c)=>`ترتيبك: تبدأ بـ ${a}، ثم ${b}… المجموع ${c} صفحة.`}},
 tr:{dir:"ltr",title:"Beş Kale",sub:"Dr. Saîd Ebü'l-Alâ Hamza'nın yöntemiyle günlük Kur'an ezber programın",
-tabs:{today:"Bugün",week:"Hafta",mushaf:"Mushaf",method:"Yöntem",settings:"Ayarlar"},
+tabs:{today:"Bugün",week:"Hafta",mushaf:"Mushaf",test:"Sınav",method:"Yöntem",settings:"Ayarlar"},
+ts:{h:"Ezber sınavı (sebr)",scope:"Sorular nereden?",mem:"Ezberlediğim her yer",near:"Son ezberlediğim 20 sayfa",range:"Seçtiğim sayfa aralığı",from:"Başlangıç sayfası",to:"Bitiş sayfası",count:"Soru sayısı",types:"Soru türleri",ty:{complete:"Âyeti tamamla",blank:"Boşluğu doldur",next:"Sonraki âyet",prev:"Önceki âyet",surah:"Hangi sure?"},
+q:{complete:"Âyeti tamamla:",blank:"Eksik kelimeyi seç:",next:"Bu âyetten sonraki âyeti oku:",prev:"Bu âyetten önceki âyeti oku:",surah:"Bu âyet hangi surede?"},
+start:"Sınavı başlat",reveal:"Cevabı göster",right:"Doğru bildim ✓",wrong:"Yanlış ✗",nextQ:"Sonraki soru",finish:"Sonucu göster",ok:"Doğru cevap ✓",bad:"Doğru cevap:",of:(i,n)=>`Soru ${i} / ${n}`,
+result:(s,n)=>`Sonucun: ${n} sorudan ${s}`,review:"Tekrar edilmesi gereken sayfalar:",again:"Yeni sınav",none:"Hiç hata yok, Allah mübarek kılsın.",empty:"Bu seçimde henüz ezberlenmiş sayfa yok. Herhangi bir yerde kendini denemek için «Seçtiğim sayfa aralığı»nı seç.",notypes:"En az bir soru türü seç.",hist:"Son sınavlar",self:"Önce cevabı ezberden oku, sonra aç ve kendini dürüstçe değerlendir.",loading:"Mushaf yükleniyor…"},
 days:["Cumartesi","Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma"],
 forts:["Okuma ve dinleme","Hazırlık","Uzak tekrar","Yakın tekrar","Yeni ezber"],
 fortN:["1. kale","2. kale","3. kale","4. kale","5. kale"],
@@ -161,9 +180,9 @@ hist:(n,d)=>`Kayıtlı gün: ${n} · son: ${d}`,prog:(n,t,j)=>`${t} sayfadan ${n
 sync:{cloud:"İlerlemen Claude hesabına kaydediliyor; sayfayı açtığın her cihazda görünür.",local:SA_TR,saving:"Kaydediliyor…",err:"Şu an hesabına kaydedilemedi; ilerleme bu cihazda kayıtlı, tekrar denenecek."},
 setup:"Önce ayarları yap.",
 week:{h:"Haftalık tablo",s:"Medine Mushafı sayfa numaraları",c:["Gün","Yeni ezber","Yakın tekrar","Uzak tekrar","Gece hazırlığı"],note:"Tablo her gün aksatmadan ezberlediğini varsayar. Kitapta hafta cumartesi başlar; haftanın her günü 40 sayfalık bir uzak tekrar «tüpü»dür. Uzak tekrar 280 sayfayı geçerse program onu yedi güne eşit böler."},
-mu:{prev:"Önceki",next:"Sonraki",go:"Git",page:"Sayfa",juz:"Cüz",test:"Kendini dene",taf:"Tefsir",tafOff:"Tefsiri gizle",tafH:"Tefsir",tafAr:"et-Tefsîru'l-Müyesser (Arapça)",tafTr:"El-Muhtasar fi't-Tefsîr (Türkçe)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: Tefsir Kur'an Araştırmaları Merkezi, Türkçe tercümesi (QuranEnc, Tarteel QUL kütüphanesi aracılığıyla).",tafIntro:"Sure hakkında",tafLoading:"Tefsir yükleniyor…",tafErr:"Tefsir yüklenemedi. Tekrar dene.",tafHint:"Tefsirine gitmek için mushafta bir âyete dokun.",tafSrc:"et-Tefsîru'l-Müyesser: bir grup âlim, Kral Fahd Mushaf Basım Kompleksi (metin Tarteel QUL kütüphanesinden).",testOff:"Âyetleri göster",testHint:"Âyetler gizli: göstermek için âyete dokun; açmadan önce ezberden oku.",today:"Bugünün sayfası",audio:"Dinleme",loop:"Sureyi tekrarla",audioNoteSA:"Kayıt mp3quran.net sitesinden. Eymen Süveyd: öğretici mushaf; Vedî el-Yemenî: tertil.",audioNote:"Kayıt surahquran.com sitesinde yeni pencerede açılır; bu sayfa başka sitelerden ses çalmaya izin vermiyor.",loading:"Mushaf yükleniyor…",err:"Mushaf yüklenemedi. Sayfayı yeniden aç.",src:"Mushaf metni: Hafs rivayetiyle Osmanlı hattı (QuranEnc Kur'an Ansiklopedisi), Medine Mushafı sayfalarına göre. Yazı tipi: Amiri Quran."},
-rec:{ayman:"Eymen Süveyd",wadie:"Vedî el-Yemenî"},
-set:{order:"Ezber sırası",fwd:"Baştan Mushafın sonuna (kitaptaki gibi)",back:"Önce son cüzler",k:"Önce ezberlenecek son cüz sayısı",kh:"Örneğin 5: 30, sonra 29, 28, 27, 26. cüz",inner:"Her cüzün içinde",end:"Cüzün sonundan (kısa sureler önce)",beg:"Cüzün başından",start:"Baştan ezber için başlangıç sayfası",starth:"İkinci sırada son cüzlerden sonra buradan devam edilir. Kitap 3. sayfadan başlar.",n:"Bu sıraya göre şimdiye kadar ezberlediğin sayfa sayısı",nh:"Bugün başlıyorsan 0 yaz. Sırayı değiştirmek ezberlenmiş sayılan sayfaları değiştirir.",ppd:"Günlük ezber miktarı",p1:"Bir sayfa (kitaptaki gibi)",p2:"İki sayfa",rj:"Günlük sürekli okuma",r2:"İki cüz (15 günde bir hatim)",r1:"Bir cüz (ayda bir hatim)",rp:"Bugün okumaya başlayacağın cüz",hp:"Bugün dinlemeye başlayacağın hizb",rec:"Kâri",g1:"Ezber",g2:"Okuma ve dinleme",save:"Ayarları kaydet",reset:"Tüm ilerlemeyi sil",sure:"Onaylamak için tekrar bas",resetMsg:"Kayıtlı bütün ilerleme silinecek.",resetDone:"Silindi.",saved:"Ayarlar kaydedildi.",bk:"Yedek",bkH:"İlerlemen bu tarayıcıda kayıtlı. Ara sıra bir dosyaya yedek al; onu burada ya da başka bir cihazda geri yükleyebilirsin.",bkSave:"Dosyaya yedekle",bkLoad:"Dosyadan geri yükle",bkSaved:"Dosya indirildi.",bkErr:"Bu dosya programın geçerli bir yedeği değil.",preview:(a,b,c)=>`Sıran: ${a} ile başlıyorsun, sonra ${b}… toplam ${c} sayfa.`}}
+mu:{prev:"Önceki",next:"Sonraki",go:"Git",page:"Sayfa",juz:"Cüz",test:"Kendini dene",taf:"Tefsir",tafOff:"Tefsiri gizle",tafH:"Tefsir",tafAr:"et-Tefsîru'l-Müyesser (Arapça)",tafTr:"El-Muhtasar fi't-Tefsîr (Türkçe)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: Tefsir Kur'an Araştırmaları Merkezi, Türkçe tercümesi (QuranEnc, Tarteel QUL kütüphanesi aracılığıyla).",tafIntro:"Sure hakkında",tafLoading:"Tefsir yükleniyor…",tafErr:"Tefsir yüklenemedi. Tekrar dene.",tafHint:"Tefsirine gitmek için mushafta bir âyete dokun.",tafSrc:"et-Tefsîru'l-Müyesser: bir grup âlim, Kral Fahd Mushaf Basım Kompleksi (metin Tarteel QUL kütüphanesinden).",testOff:"Âyetleri göster",testHint:"Âyetler gizli: göstermek için âyete dokun; açmadan önce ezberden oku.",today:"Bugünün sayfası",audio:"Dinleme",loop:"Sureyi tekrarla",audioNoteSA:"Kayıt mp3quran.net sitesinden. Eymen Süveyd: öğretici mushaf; Vedî el-Yemenî ve Minşâvî: tertil.",audioNote:"Kayıt surahquran.com sitesinde yeni pencerede açılır; bu sayfa başka sitelerden ses çalmaya izin vermiyor.",loading:"Mushaf yükleniyor…",err:"Mushaf yüklenemedi. Sayfayı yeniden aç.",src:"Mushaf metni: Hafs rivayetiyle Osmanlı hattı (QuranEnc Kur'an Ansiklopedisi), Medine Mushafı sayfalarına göre. Yazı tipi: Amiri Quran."},
+rec:{ayman:"Eymen Süveyd",wadie:"Vedî el-Yemenî",minshawi:"Muhammed Sıddık el-Minşâvî"},h:["ilk yarısı","ikinci yarısı"],hs:["(1. yarı)","(2. yarı)"],
+set:{order:"Ezber sırası",fwd:"Baştan Mushafın sonuna (kitaptaki gibi)",back:"Önce son cüzler",k:"Önce ezberlenecek son cüz sayısı",kh:"Örneğin 5: 30, sonra 29, 28, 27, 26. cüz",inner:"Her cüzün içinde",end:"Cüzün sonundan (kısa sureler önce)",beg:"Cüzün başından",start:"Baştan ezber için başlangıç sayfası",starth:"İkinci sırada son cüzlerden sonra buradan devam edilir. Kitap 3. sayfadan başlar.",n:"Bu sıraya göre şimdiye kadar ezberlediğin sayfa sayısı",nh:"Bugün başlıyorsan 0 yaz. Sırayı değiştirmek ezberlenmiş sayılan sayfaları değiştirir.",ppd:"Günlük ezber miktarı",ph:"Yarım sayfa",p1:"Bir sayfa (kitaptaki gibi)",p2:"İki sayfa",rj:"Günlük sürekli okuma",r2:"İki cüz (15 günde bir hatim)",r1:"Bir cüz (ayda bir hatim)",rp:"Bugün okumaya başlayacağın cüz",hp:"Bugün dinlemeye başlayacağın hizb",rec:"Kâri",g1:"Ezber",g2:"Okuma ve dinleme",save:"Ayarları kaydet",reset:"Tüm ilerlemeyi sil",sure:"Onaylamak için tekrar bas",resetMsg:"Kayıtlı bütün ilerleme silinecek.",resetDone:"Silindi.",saved:"Ayarlar kaydedildi.",bk:"Yedek",bkH:"İlerlemen bu tarayıcıda kayıtlı. Ara sıra bir dosyaya yedek al; onu burada ya da başka bir cihazda geri yükleyebilirsin.",bkSave:"Dosyaya yedekle",bkLoad:"Dosyadan geri yükle",bkSaved:"Dosya indirildi.",bkErr:"Bu dosya programın geçerli bir yedeği değil.",preview:(a,b,c)=>`Sıran: ${a} ile başlıyorsun, sonra ${b}… toplam ${c} sayfa.`}}
 };
 const METHOD={
 ar:`<section><span class="chip">الحصن الأول</span><h3>القراءة المستمرة والاستماع المنهجي</h3><p>قراءة جزأين يوميًا من المصحف (ختمة كل نصف شهر) في نحو ٤٠ دقيقة بالحدر مع مراعاة التجويد قدر المستطاع. ويمكن جزء واحد يوميًا، لكن المؤلف لا يحبه لمن أراد حفظًا متقنًا. ومعها الاستماع إلى ختمة مرتلة كاملة بواقع حزب يوميًا على الأقل.</p></section>
@@ -208,26 +227,30 @@ function rtext(pages){
   return runs(pages).map(([a,b])=>{const f=M.first[a-1],l=M.last[b-1];return `${t().pg} ${num(a)}${b>a?"–"+num(b):""} (${esc(sname(f))}${l!==f?" – "+esc(sname(l)):""})`}).join(lang==="ar"?"، ":", ");
 }
 function plan(N,date){
-  const q=seq(),ppd=S.ppd,mem=q.slice(0,N),nw=q.slice(N,N+ppd);
+  const q=seq(),U=Math.round(N*2),pu=Math.max(1,Math.round(S.ppd*2));
+  const span=(u,c)=>q.slice(Math.floor(u/2),Math.floor((u+c-1)/2)+1);
+  const half=u=>pu===1?(u%2===0?1:2):0;
+  const mem=q.slice(0,Math.floor(U/2)),nw=span(U,pu);
   const near=mem.slice(-20),far=mem.length>20?mem.slice(0,mem.length-20):[];
   const w=wd(date);let fr=[];
   if(far.length){const sz=far.length<=280?40:Math.ceil(far.length/7);fr=far.slice(sz*w,sz*w+sz)}
   const r=7-w;
-  return{q,nw,near,far:fr,F:far.length,week:q.slice(N+r*ppd,N+r*ppd+7*ppd),night:q.slice(N+ppd,N+2*ppd)};
+  return{q,nw,nh:nw.length?half(U):0,near,far:fr,F:far.length,week:span(U+r*pu,7*pu),night:span(U+pu,pu),ngh:half(U+pu)};
 }
+const hx=(pages,h)=>!h?rtext(pages):lang==="ar"?`${t().h[h-1]} ${rtext(pages)}`:`${rtext(pages)} — ${t().h[h-1]}`;
 function tasks(){
   const now=new Date(),P=plan(S.N,now),T=[],d=t().td;
   const rj=[];for(let i=0;i<S.rj;i++)rj.push(((S.rp-1+i)%30)+1);
   const hp=M.hizb[S.hp-1];
   const mk=(id,f,pages,txt,m,c)=>T.push({id,f,t:t().tt[id],d:pages&&pages.length?txt:null,m,c,pg:pages&&pages.length?pages[0]:null});
-  mk("pre",1,P.nw,d.pre(rtext(P.nw)),15*S.ppd,15);
-  mk("new",4,P.nw,d.new(rtext(P.nw)),15*S.ppd);
+  mk("pre",1,P.nw,d.pre(hx(P.nw,P.nh)),Math.ceil(15*S.ppd),15);
+  mk("new",4,P.nw,d.new(hx(P.nw,P.nh)),Math.ceil(15*S.ppd));
   mk("near",3,P.near,d.near(rtext(P.near),num(P.near.length)),P.near.length);
   mk("far",2,P.far,d.far(rtext(P.far),num(P.far.length),t().days[wd(now)]),P.far.length);
   mk("week",1,P.week,d.week(rtext(P.week)),10);
   mk("read",0,[jStart(rj[0])],d.read(rj.map(num)),20*S.rj);
   mk("listen",0,[hp],d.listen(num(S.hp),num(Math.ceil(S.hp/2))),10);
-  mk("night",1,P.night,d.night(rtext(P.night)),25,10);
+  mk("night",1,P.night,d.night(hx(P.night,P.ngh)),25,10);
   return{T,P};
 }
 let tm={id:null,left:0,end:0,run:false,iv:null};
@@ -246,7 +269,7 @@ function render(){
   const eff=T.map(k=>({...k,ok:!k.d||td.done[k.id]}));
   renderHead(eff,P);
   const left=eff.filter(k=>!k.ok).reduce((s,k)=>s+k.m,0);
-  let h=`<div class="day"><h2>${x.days[wd(now)]}</h2><span>${P.nw.length?x.todayPage(rtext(P.nw)):x.fin} · ${x.left(num(left))}</span></div>`;
+  let h=`<div class="day"><h2>${x.days[wd(now)]}</h2><span>${P.nw.length?x.todayPage(hx(P.nw,P.nh)):x.fin} · ${x.left(num(left))}</span></div>`;
   h+=eff.map(k=>{
     const isT=tm.id===k.id,lv=isT?tm.left:k.m*60,cn=td.cnt[k.id]||0;
     const sura=k.pg?M.first[k.pg-1]:null;
@@ -262,7 +285,7 @@ ${k.c?`<button class="btn" data-ct="${k.id}">${x.rep}</button><span class="cnt">
   :`<div class="finish"><p>${allOk?x.allDone:x.closeHint}</p><button class="btn ok" id="close">${x.close}</button></div>`;
   if(S.log&&S.log.length)h+=`<p class="hist">${x.hist(num(S.log.length),esc(S.log[S.log.length-1].date))}</p>`;
   document.getElementById("v-today").innerHTML=h;
-  renderWeek();renderMushaf();
+  renderWeek();renderMushaf();if(!TS)renderTest();
 }
 function renderHead(eff,P){
   const x=t();
@@ -274,7 +297,7 @@ function renderHead(eff,P){
 function renderWeek(){
   const x=t(),rows=[],base=new Date(),short=p=>p.length?runs(p).map(([a,b])=>num(a)+(b>a?"–"+num(b):"")).join(lang==="ar"?"، ":", "):"—";
   for(let i=0;i<7;i++){const d=new Date(base);d.setDate(d.getDate()+i);const P=plan(S.N+i*S.ppd,d);
-    rows.push(`<tr class="${i===0?"today":""}"><td data-l="${x.week.c[0]}">${x.days[wd(d)]}</td><td data-l="${x.week.c[1]}">${short(P.nw)}</td><td data-l="${x.week.c[2]}">${short(P.near)}</td><td data-l="${x.week.c[3]}">${short(P.far)}</td><td data-l="${x.week.c[4]}">${short(P.night)}</td></tr>`)}
+    rows.push(`<tr class="${i===0?"today":""}"><td data-l="${x.week.c[0]}">${x.days[wd(d)]}</td><td data-l="${x.week.c[1]}">${short(P.nw)}${P.nh?" "+x.hs[P.nh-1]:""}</td><td data-l="${x.week.c[2]}">${short(P.near)}</td><td data-l="${x.week.c[3]}">${short(P.far)}</td><td data-l="${x.week.c[4]}">${short(P.night)}${P.ngh?" "+x.hs[P.ngh-1]:""}</td></tr>`)}
   document.getElementById("v-week").innerHTML=`<div class="day"><h2>${x.week.h}</h2><span>${x.week.s}</span></div><table class="stack"><thead><tr>${x.week.c.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table><p class="note">${x.week.note}</p>`;
 }
 /* المصحف */
@@ -282,7 +305,7 @@ let PAGES=null,pload=null,mp=null,testMode=false,TAF={},tload={},tafOn=false,tse
 const TFILE={ar:"tafsir.json",tr:"tafsir_tr.json"};
 const tafKey=()=>tsel||(lang==="tr"?"tr":"ar");
 function loadTaf(k){if(!tload[k])tload[k]=fetch(TFILE[k]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TAF[k]=d;renderMushaf()}).catch(()=>{tload[k]=null;const el=document.getElementById("mtf");if(el)el.textContent=t().mu.tafErr});return tload[k]}
-function loadPages(){if(!pload)pload=fetch("pages.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PAGES=d;renderMushaf()}).catch(()=>{pload=null;const el=document.getElementById("mq");if(el)el.textContent=t().mu.err});return pload}
+function loadPages(){if(!pload)pload=fetch("pages.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PAGES=d;renderMushaf();if(view==="test")renderTest()}).catch(()=>{pload=null;const el=document.getElementById("mq");if(el)el.textContent=t().mu.err});return pload}
 function renderMushaf(){
   const x=t().mu,root=document.getElementById("v-mushaf");
   const P=S?plan(S.N,new Date()):null;
@@ -334,20 +357,20 @@ function renderSettings(){
 <label>${x.k} <small>${x.kh}</small><input id="s-k" type="number" min="1" max="30" value="${s.k}"></label>
 <label>${x.inner}<select id="s-inner">${o("end",x.end,s.inner)}${o("beg",x.beg,s.inner)}</select></label></div>
 <label>${x.start} <small>${x.starth}</small><input id="s-start" type="number" min="1" max="604" value="${s.start}"></label>
-<label>${x.n} <small>${x.nh}</small><input id="s-n" type="number" min="0" max="604" value="${s.N}"></label>
-<label>${x.ppd}<select id="s-ppd">${o(1,x.p1,s.ppd)}${o(2,x.p2,s.ppd)}</select></label>
+<label>${x.n} <small>${x.nh}</small><input id="s-n" type="number" min="0" max="604" step="0.5" value="${s.N}"></label>
+<label>${x.ppd}<select id="s-ppd">${o(0.5,x.ph,s.ppd)}${o(1,x.p1,s.ppd)}${o(2,x.p2,s.ppd)}</select></label>
 <p class="note" id="s-prev"></p></fieldset>
 <fieldset><legend>${x.g2}</legend>
 <label>${x.rj}<select id="s-rj">${o(2,x.r2,s.rj)}${o(1,x.r1,s.rj)}</select></label>
 <label>${x.rp}<input id="s-rp" type="number" min="1" max="30" value="${s.rp}"></label>
 <label>${x.hp}<input id="s-hp" type="number" min="1" max="60" value="${s.hp}"></label>
-<label>${x.rec}<select id="s-rec">${o("ayman",t().rec.ayman,s.rec)}${o("wadie",t().rec.wadie,s.rec)}</select></label></fieldset>
+<label>${x.rec}<select id="s-rec">${o("ayman",t().rec.ayman,s.rec)}${o("wadie",t().rec.wadie,s.rec)}${o("minshawi",t().rec.minshawi,s.rec)}</select></label></fieldset>
 <div class="acts"><button class="btn pri" type="submit">${x.save}</button><button class="btn" type="button" id="reset">${x.reset}</button></div>
 <p class="note" id="s-msg" role="status"></p></form>${SA?`<fieldset style="margin-top:16px;max-width:560px"><legend>${x.bk}</legend><p class="note" style="margin:0">${x.bkH}</p><div class="acts"><button class="btn pri" type="button" id="bk-save">${x.bkSave}</button><button class="btn" type="button" id="bk-load">${x.bkLoad}</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div><p class="note" id="bk-msg" role="status"></p></fieldset>`:""}`;
   preview();
 }
 function readForm(){const g=id=>document.getElementById(id).value;const st=Math.min(604,Math.max(1,+g("s-start")||3));
-  return{order:g("s-order"),k:Math.min(30,Math.max(1,+g("s-k")||5)),inner:g("s-inner"),start:st,N:Math.max(0,+g("s-n")||0),ppd:+g("s-ppd"),rj:+g("s-rj"),rp:Math.min(30,Math.max(1,+g("s-rp")||1)),hp:Math.min(60,Math.max(1,+g("s-hp")||1)),rec:g("s-rec")}}
+  return{order:g("s-order"),k:Math.min(30,Math.max(1,+g("s-k")||5)),inner:g("s-inner"),start:st,N:Math.max(0,Math.round((+g("s-n")||0)*2)/2),ppd:+g("s-ppd"),rj:+g("s-rj"),rp:Math.min(30,Math.max(1,+g("s-rp")||1)),hp:Math.min(60,Math.max(1,+g("s-hp")||1)),rec:g("s-rec")}}
 function preview(){const el=document.getElementById("s-prev");if(!el)return;const keep=S;S=Object.assign({},DEF,S||{},readForm());const q=seq();S=keep;
   el.textContent=q.length?t().set.preview(rtext([q[0]]),rtext(q.slice(1,3)),num(q.length)):""}
 const fmt=s=>{s=Math.max(0,Math.round(s));return num(Math.floor(s/60))+":"+num(String(s%60).padStart(2,"0"))};
@@ -355,7 +378,7 @@ function tick(){tm.left=(tm.end-Date.now())/1000;const el=document.getElementByI
   if(tm.left<=0){tm.left=0;tm.run=false;clearInterval(tm.iv);render();return}
   if(el)el.textContent=fmt(tm.left)}
 let view=S?"today":"settings";
-function showView(v){view=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));if(v==="mushaf"&&!PAGES)loadPages();window.scrollTo(0,0)}
+function showView(v){view=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));if(v==="mushaf"&&!PAGES)loadPages();if(v==="test")renderTest();window.scrollTo(0,0)}
 /* الحفظ: هذا الجهاز + حساب Claude */
 let db=null,uid=null,cloud="local",wq=Promise.resolve(),wt=null;
 const docPath=()=>"data/users/"+uid+"/state";
@@ -377,6 +400,60 @@ async function initCloud(){
     cloud="cloud";renderSync();
   }catch(e){db=null;cloud="local";renderSync()}
 }
+/* السَّبر */
+let FLAT=null,TS=null;
+const TC=()=>Object.assign({scope:"mem",from:582,to:604,count:10,types:["complete","blank","next","prev","surah"]},S&&S.testCfg||{});
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip=w=>w.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"");
+const letters=w=>(strip(w).match(/[\u0620-\u064A\u0671-\u06D3]/g)||[]).length;
+function flat(){if(FLAT||!PAGES)return FLAT;FLAT=[];PAGES.forEach((pg,i)=>pg.forEach(([s,a,tx])=>FLAT.push({s,a,tx,p:i+1})));return FLAT}
+function pool(c){if(c.scope==="range"){const a=Math.min(c.from,c.to),b=Math.max(c.from,c.to),r=[];for(let p=Math.max(1,a);p<=Math.min(604,b);p++)r.push(p);return r}
+  if(!S)return[];const m=seq().slice(0,Math.floor(S.N));return c.scope==="near"?m.slice(-20):m}
+function makeQs(c){const F=flat(),P=new Set(pool(c)),idx=[];F.forEach((x,k)=>{if(P.has(x.p))idx.push(k)});if(!idx.length)return[];
+  const qs=[];let guard=0;
+  while(qs.length<c.count&&guard++<c.count*40){const k=idx[rnd(idx.length)],x=F[k],ty=c.types[rnd(c.types.length)];
+    const words=x.tx.split(/\s+/).filter(Boolean),ok=words.map((w,i)=>letters(w)>=3?i:-1).filter(i=>i>=0);
+    if(ty==="complete"){if(words.length<5)continue;const cut=Math.max(2,Math.round(words.length*.4));qs.push({ty,k,show:words.slice(0,cut).join(" ")+" …",ans:x.tx})}
+    else if(ty==="blank"){if(!ok.length)continue;const wi=ok[rnd(ok.length)],right=words[wi];
+      const cand=[];F.filter(y=>y.p===x.p).forEach(y=>y.tx.split(/\s+/).forEach(w=>{if(letters(w)>=3&&strip(w)!==strip(right)&&!cand.some(c=>strip(c)===strip(w)))cand.push(w)}));
+      if(cand.length<3)continue;const opts=shuf([right,...shuf(cand).slice(0,3)]);
+      qs.push({ty,k,pre:words.slice(0,wi).join(" "),post:words.slice(wi+1).join(" "),opts,right,ans:x.tx})}
+    else if(ty==="next"){const y=F[k+1];if(!y||y.s!==x.s)continue;qs.push({ty,k,show:x.tx,ans:y.tx,ap:y.p})}
+    else if(ty==="prev"){const y=F[k-1];if(!y||y.s!==x.s)continue;qs.push({ty,k,show:x.tx,ans:y.tx,ap:y.p})}
+    else if(ty==="surah"){if(words.length<3)continue;const ds=new Set([x.s]);while(ds.size<4){const d=Math.min(114,Math.max(1,x.s+rnd(13)-6));ds.add(d)}
+      qs.push({ty,k,show:x.tx,opts:shuf([...ds]),right:x.s})}
+    if(qs.length>1&&qs[qs.length-1].k===qs[qs.length-2].k)qs.pop();}
+  return qs}
+function renderTest(){
+  const x=t().ts,root=document.getElementById("v-test");if(!root)return;const c=TC();
+  if(!PAGES){root.innerHTML=`<p>${x.loading}</p>`;loadPages();return}
+  if(!TS){const o=(v,l)=>`<option value="${v}" ${c.scope===v?"selected":""}>${l}</option>`;
+    const hist=(S&&S.tests||[]).slice(-5).reverse();
+    root.innerHTML=`<div class="day"><h2>${x.h}</h2></div><form id="tf" style="max-width:560px">
+<label>${x.scope}<select id="t-scope">${o("mem",x.mem)}${o("near",x.near)}${o("range",x.range)}</select></label>
+<div id="t-rng" style="display:${c.scope==="range"?"grid":"none"};grid-template-columns:1fr 1fr;gap:10px"><label>${x.from}<input id="t-from" type="number" min="1" max="604" value="${c.from}"></label><label>${x.to}<input id="t-to" type="number" min="1" max="604" value="${c.to}"></label></div>
+<label>${x.count}<select id="t-count">${[5,10,20].map(n=>`<option value="${n}" ${c.count===n?"selected":""}>${num(n)}</option>`).join("")}</select></label>
+<fieldset><legend>${x.types}</legend><div class="chk">${Object.entries(x.ty).map(([k,l])=>`<label><input type="checkbox" name="t-ty" value="${k}" ${c.types.includes(k)?"checked":""}> ${l}</label>`).join("")}</div></fieldset>
+<div class="acts"><button class="btn pri" type="submit">${x.start}</button></div><p class="note" id="t-msg" role="status"></p></form>
+${hist.length?`<p class="hist">${x.hist}: ${hist.map(h=>`${esc(h.date)} — ${num(h.s)}/${num(h.n)}`).join(" · ")}</p>`:""}`;return}
+  if(TS.i>=TS.qs.length){const wrong=[...new Set(TS.wrong)].sort((a,b)=>a-b);
+    root.innerHTML=`<div class="qbox" style="text-align:center"><div class="score">${x.result(num(TS.score),num(TS.qs.length))}</div></div>
+<p><b>${x.review}</b> ${wrong.length?"":x.none}</p><div class="acts">${wrong.map(p=>`<button class="btn" data-go="${p}">${t().pg} ${num(p)} (${esc(sname(M.first[p-1]))})</button>`).join("")}</div>
+<div class="acts" style="margin-top:14px"><button class="btn pri" id="t-again">${x.again}</button></div>`;return}
+  const q=TS.qs[TS.i],F=flat(),src=F[q.k],done=TS.done;
+  let body="";
+  if(q.ty==="blank")body=`<p class="qv">${esc(q.pre)} <span class="gap">${done?esc(q.right):"…"}</span> ${esc(q.post)}</p><div class="opts">${q.opts.map((w,i)=>`<button class="btn ${done&&w===q.right?"good":done&&i===TS.pick&&w!==q.right?"badc":""}" data-opt="${i}" ${done?"disabled":""}>${esc(w)}</button>`).join("")}</div>`;
+  else if(q.ty==="surah")body=`<p class="qv">${esc(q.show)}</p><div class="opts">${q.opts.map((s,i)=>`<button class="btn ${done&&s===q.right?"good":done&&i===TS.pick&&s!==q.right?"badc":""}" data-opt="${i}" ${done?"disabled":""} style="font-family:Amiri,serif">${esc(sname(s))}</button>`).join("")}</div>`;
+  else body=`<p class="qv">${esc(q.show)}</p>${done?`<div class="qans"><p class="qv">${esc(q.ans)}</p></div>`:`<p class="note" style="text-align:center">${x.self}</p>`}`;
+  const auto=q.ty==="blank"||q.ty==="surah";
+  root.innerHTML=`<div class="day"><h2>${x.q[q.ty]}</h2><span>${x.of(num(TS.i+1),num(TS.qs.length))}</span></div>
+<div class="qbar"><i style="width:${100*TS.i/TS.qs.length}%"></i></div>
+<div class="qbox" lang="ar" dir="rtl">${body}${done?`<p class="note" style="text-align:center">${t().pg} ${num(src.p)} · ${esc(sname(src.s))} ${num(src.a)}</p>`:""}</div>
+<div class="acts">${!done&&!auto?`<button class="btn pri" id="t-reveal">${x.reveal}</button>`:""}
+${done&&!auto&&TS.self==null?`<button class="btn ok" data-self="1">${x.right}</button><button class="btn" data-self="0">${x.wrong}</button>`:""}
+${done&&(auto||TS.self!=null)?`${auto?`<b>${TS.pick!=null&&(q.ty==="blank"?q.opts[TS.pick]===q.right:q.opts[TS.pick]===q.right)?x.ok:""}</b>`:""}<button class="btn pri" id="t-next">${TS.i+1<TS.qs.length?x.nextQ:x.finish}</button>`:""}</div>`;
+}
+function tAnswer(ok){const q=TS.qs[TS.i],F=flat();if(ok)TS.score++;else{TS.wrong.push(F[q.k].p);if(q.ap)TS.wrong.push(q.ap)}}
 function play(s){const rk=(S&&S.rec)||"ayman",a=document.getElementById("pl-a"),p=document.getElementById("player");
   a.src=MP3[rk]+String(s).padStart(3,"0")+".mp3";a.loop=document.getElementById("pl-loop").checked;
   document.getElementById("pl-t").textContent=sname(s)+" · "+t().rec[rk];document.getElementById("pl-ll").textContent=t().mu.loop;
@@ -386,6 +463,13 @@ function backup(){const blob=new Blob([JSON.stringify(S||{},null,1)],{type:"appl
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.play){play(+b.dataset.play);return}
+  if(b.dataset.opt!=null&&TS&&!TS.done){const q=TS.qs[TS.i];TS.pick=+b.dataset.opt;TS.done=true;tAnswer(q.opts[TS.pick]===q.right);renderTest();return}
+  if(b.id==="t-reveal"){TS.done=true;TS.self=null;renderTest();return}
+  if(b.dataset.self!=null&&TS){TS.self=b.dataset.self==="1";tAnswer(TS.self);renderTest();return}
+  if(b.id==="t-next"){TS.i++;TS.done=false;TS.pick=null;TS.self=null;
+    if(TS.i>=TS.qs.length&&S){(S.tests=S.tests||[]).push({date:dkey(new Date()),s:TS.score,n:TS.qs.length});if(S.tests.length>60)S.tests=S.tests.slice(-60);save()}
+    renderTest();window.scrollTo(0,0);return}
+  if(b.id==="t-again"){TS=null;renderTest();return}
   if(b.id==="pl-x"){const a=document.getElementById("pl-a");a.pause();document.getElementById("player").hidden=true;document.body.classList.remove("playing");return}
   if(b.id==="bk-save"){backup();document.getElementById("bk-msg").textContent=t().set.bkSaved;return}
   if(b.id==="bk-load"){document.getElementById("bk-file").click();return}
@@ -413,13 +497,19 @@ document.addEventListener("click",e=>{
     (S.log=S.log||[]).push({date:td.date,N:S.N});save();render()}
   else if(b.id==="undo"&&S.prev){Object.assign(S,S.prev);S.prev=null;td.closed=false;if(S.log)S.log.pop();save();render()}
 });
-document.addEventListener("change",e=>{if(e.target.id==="pl-loop"){document.getElementById("pl-a").loop=e.target.checked;return}
+document.addEventListener("change",e=>{if(e.target.id==="t-scope"){document.getElementById("t-rng").style.display=e.target.value==="range"?"grid":"none";return}if(e.target.id==="pl-loop"){document.getElementById("pl-a").loop=e.target.checked;return}
   if(e.target.id==="bk-file"){const f=e.target.files[0];if(!f)return;f.text().then(tx=>{const v=JSON.parse(tx);if(!v||typeof v.N!=="number"||!v.start)throw 0;S=v;lang=S.lang||lang;save();mp=null;render();showView("today")}).catch(()=>{document.getElementById("bk-msg").textContent=t().set.bkErr});return}if(e.target.id==="tsel"){tsel=e.target.value;renderMushaf();return}if(e.target.id==="s-order"){const o=document.getElementById("backopts"),on=e.target.value==="back";o.hidden=!on;o.style.display=on?"grid":"none"}if(e.target.closest&&e.target.closest("#f"))preview()});
 document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#f"))preview()});
 document.addEventListener("keydown",e=>{if(e.target.id==="mpi"&&e.key==="Enter"){e.preventDefault();document.getElementById("mgo").click()}});
 document.addEventListener("click",e=>{const a=e.target.closest(".test .ay");if(a){a.classList.toggle("show");return}
   const y=e.target.closest(".mushaf .ay");if(y&&tafOn){const el=document.getElementById("tf-"+(y.dataset.g||y.dataset.i));if(el){document.querySelectorAll(".tf.hl").forEach(z=>z.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"start"})}}});
-document.addEventListener("submit",e=>{if(e.target.id!=="f")return;e.preventDefault();
+document.addEventListener("submit",e=>{if(e.target.id==="tf"){e.preventDefault();const g=id=>document.getElementById(id).value,x=t().ts;
+    const c={scope:g("t-scope"),from:+g("t-from")||1,to:+g("t-to")||604,count:+g("t-count"),types:[...document.querySelectorAll('input[name="t-ty"]:checked')].map(i=>i.value)};
+    if(S){S.testCfg=c;save()}const m=document.getElementById("t-msg");
+    if(!c.types.length){m.textContent=x.notypes;return}
+    const qs=makeQs(c);if(!qs.length){m.textContent=x.empty;return}
+    TS={qs,i:0,score:0,wrong:[],done:false,pick:null,self:null};renderTest();return}
+  if(e.target.id!=="f")return;e.preventDefault();
   const v=readForm();S=Object.assign(S||{log:[]},v,{lang});const tot=seq().length;S.N=Math.min(S.N,tot);
   save();mp=null;render();showView("today");});
 render();showView(view);
