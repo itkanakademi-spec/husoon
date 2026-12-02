@@ -5,128 +5,242 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الحصون الخمسة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
-/* VOICE: هادئ، وقور، عملي — رفيق يومي للحافظ
-   IDEA: دفتر متابعة الحلقة: جدول يوم الحافظ مقسّم على خمسة حصون، ومعه المصحف
-   PICTURE: صف من خمسة حصون تمتلئ كلما أنجزت مهامها، ثم قائمة مهام اليوم
-   COLOUR and TYPE: أخضر مصحفي عميق، ورق أبيض، ذهبي للتمييز؛ Amiri للعناوين، Amiri Quran للمصحف
-   LAYOUT: عمود واحد هادئ حتى 760px، بطاقات مهام بأوقات بارزة */
-:root{color-scheme:light dark;--bg:light-dark(#f7f5ef,#0c1714);--card:light-dark(#fff,#13221e);--ink:light-dark(#14201c,#e9efe9);--mute:light-dark(#5c6b65,#9fb1aa);--green:light-dark(#0f4a3c,#3fa585);--deep:light-dark(#0f3d33,#0a2a23);--gold:#c8963e;--line:light-dark(#e2ddd0,#22352f);--done:light-dark(#e6f1ec,#173329);--paper:light-dark(#fffdf6,#111c19)}
+/* VOICE: هادئ، راقٍ، معماري — منصة حفظ لا لعبة
+   IDEA: لوحة معمارية حيّة: الحصن الرئيسي مشهد البطل، والحصون الخمسة بطاقات تضيء مع إنجاز اليوم
+   PICTURE: صورة ثلاثية الأبعاد مرسومة في Blender تذوب في خلفية الصفحة، نهارًا وليلًا
+   COLOUR and TYPE: عاجي، زيتوني هادئ، ذهبي شمبانيا، كحلي منتصف الليل؛ IBM Plex Sans Arabic و Manrope
+   LAYOUT: رأس ثابت، بطل عريض، شبكة خمس بطاقات، لوحة مهام بعمودين على الشاشات العريضة */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f0e6,#0b1322);--bg2:light-dark(#efe8da,#0f192b);
+--card:light-dark(#fffdf8,#121d31);--card2:light-dark(#f9f5ec,#16233a);
+--ink:light-dark(#1d2433,#ece5d6);--mute:light-dark(#69707d,#9aa5b8);
+--line:light-dark(#e6dccb,#223049);--line2:light-dark(#d9cbb2,#2c3c5a);
+--green:light-dark(#3f4a2c,#c9d0ad);--olive:light-dark(#6d7550,#a7ae87);
+--gold:light-dark(#b4955b,#d6bf8e);--gold2:light-dark(#c9ad7a,#e3cfa3);--goldbg:light-dark(#f4ead6,#2a2a24);
+--navy:#0f1b2d;--deep:light-dark(#16243a,#0a1220);--done:light-dark(#eef1e4,#17261f);--paper:light-dark(#fffcf5,#0f1a2c);
+--rd:light-dark(#a8573e,#e39a7d);--tq:var(--olive);
+--sh1:0 1px 2px light-dark(#3b2f1a14,#0006),0 8px 24px light-dark(#3b2f1a12,#0005);
+--sh2:0 2px 4px light-dark(#3b2f1a18,#0007),0 18px 40px light-dark(#3b2f1a1c,#0008);
+--r:18px;--font:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[lang=tr]{--font:"Manrope","IBM Plex Sans Arabic",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Amiri,"IBM Plex Sans Arabic",serif;line-height:1.2;margin:0}
-.top{background:var(--deep);color:#f3efe2;padding:22px max(5vw,16px) 26px}
-.top h1{font-size:clamp(30px,6vw,44px)}
-.top p{margin:4px 0 0;color:#cfd9d2;font-size:15px}
-.wrap{max-width:760px;margin:0 auto}
-.hrow{display:flex;justify-content:space-between;gap:10px;align-items:start}
-.lang{display:flex;gap:4px}
-.lang button{font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid #ffffff40;background:none;color:#f3efe2;cursor:pointer}
-.lang button.on{background:var(--gold);color:#1a1307;border-color:var(--gold)}
-.forts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
-.fort{text-align:center;font-size:13px;color:#dfe7e1}
-.fort svg{width:100%;height:84px;display:block}
-.prog{margin-top:16px;font-size:14px;color:#cfd9d2}
-.bar{height:8px;background:#ffffff26;border-radius:6px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--gold);transition:width .6s}
-.sync{font-size:13px;color:#cfd9d2;margin-top:8px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px max(5vw,10px);overflow-x:auto}
-nav button{flex:none;font:600 15px "IBM Plex Sans Arabic",sans-serif;padding:10px 16px;border:0;border-radius:10px;background:none;color:var(--mute);min-height:44px;cursor:pointer}
-nav button.on{background:var(--green);color:#fff}
-main{padding:18px max(5vw,14px) 60px}
-.view{display:none}.view.on{display:block}
-.day{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.day h2{font-size:28px}.day span{color:var(--mute)}
-.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
-.task.done{background:var(--done)}
-.when{grid-row:span 3;text-align:center;width:58px}
-.when b{display:block;font:700 24px/1 "IBM Plex Sans Arabic";color:var(--green)}
-.when small{color:var(--mute);font-size:13px}
-.chip{display:inline-block;font-size:13px;color:var(--gold);font-weight:600}
-.task h3{font-size:22px}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.2;margin:0;letter-spacing:0}
+html[lang=tr] h1,html[lang=tr] h2,html[lang=tr] h3{letter-spacing:-.01em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:20;background:light-dark(#f5f0e6d9,#0b1322d9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hin{max-width:1280px;margin:0 auto;padding:10px clamp(16px,3vw,40px);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font:700 18px var(--font);cursor:pointer;padding:0;flex:none}
+.brand img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 4px #0002)}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;font:500 15px var(--font);color:var(--mute);background:none;border:0;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px;transition:color .2s,background .2s}
+.nav button:hover{color:var(--ink);background:var(--bg2)}
+.nav button.on{color:var(--ink);background:var(--card);box-shadow:var(--sh1),inset 0 0 0 1px var(--line)}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:600 13px var(--font);border:0;background:none;color:var(--mute);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+.ico{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.ico:hover{transform:rotate(-12deg)}
+.ico svg{width:19px;height:19px}
+/* ---------- hero ---------- */
+.hero{position:relative;height:clamp(460px,min(74vh,48vw),760px);overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1}
+html[dir=ltr] .hero-media{transform:scaleX(-1)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 58%;opacity:0;transition:opacity 1.4s ease;transform:scale(1.04);animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.09) translateY(-1%)}}
+:root:not(.dk) .hero .h-day,:root:not(.dk) .hero.lit .h-day-lit,:root.dk .hero .h-night,:root.dk .hero.lit .h-night-lit{opacity:1}
+:root:not(.dk) .hero.lit .h-day,:root.dk .hero.lit .h-night{opacity:0}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--bg) 99%),linear-gradient(to var(--start-side,left),transparent 50%,light-dark(#f5f0e633,#0b132233))}
+.hero-in{height:100%;max-width:1280px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,3vw,40px) 26px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero-copy{max-width:560px;padding:22px 26px;border-radius:24px;background:light-dark(#fffaf0b8,#0b132299);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffffff99,#ffffff14);box-shadow:var(--sh1);animation:up .9s ease both}
+.eyebrow{margin:0 0 8px;font:600 13px var(--font);color:var(--olive);letter-spacing:.02em}
+html[lang=tr] .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.05;color:var(--ink)}
+.hero h1 b{color:var(--gold);font-weight:700}
+.lead{margin:10px 0 0;color:var(--mute);font-size:16.5px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;animation:up .9s .15s ease both}
+.stat{background:light-dark(#fffaf0cc,#0e1829cc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffffffaa,#ffffff12);border-radius:16px;padding:12px 16px;box-shadow:var(--sh1)}
+.stat b{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.stat .bar{margin-top:8px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+/* ---------- fortress cards ---------- */
+.forts-sec{margin-top:-64px;position:relative;z-index:2}
+.forts-sec .stats{margin-bottom:30px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(22px,2.2vw,28px)}
+.forts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.fcard{position:relative;text-align:start;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 14px;box-shadow:var(--sh1);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;overflow:hidden}
+.fcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.fcard::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,#f3c76a55,transparent 70%);opacity:0;transition:opacity .8s}
+.fcard.lit{border-color:var(--gold2)}.fcard.lit::before{opacity:1}
+.fimg{position:relative;aspect-ratio:1/1;margin:-4px -6px 4px}
+.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .9s,transform .5s}
+.fimg img.lt{opacity:0}.fcard.lit .fimg img.lt{opacity:1}.fcard.lit .fimg img.nt{opacity:0}
+.fcard:hover .fimg img{transform:scale(1.04)}
+.fnum{display:block;font-size:12px;color:var(--olive);font-weight:600}
+.fname{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.fcount{position:absolute;top:12px;inset-inline-end:12px;font:600 12px var(--font);padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--mute);border:1px solid var(--line)}
+.fcard.lit .fcount{background:var(--goldbg);color:var(--gold);border-color:var(--gold2)}
+.fbar{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.fbar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width .6s}
+.sync{font-size:13px;color:var(--mute);margin-top:12px}
+/* ---------- main & views ---------- */
+main{padding:28px 0 90px}
+.view{display:none}.view.on{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.day{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.day h2{font-size:clamp(24px,2.4vw,30px)}.day span{color:var(--mute)}
+#v-today.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px;align-items:start}
+#v-today>.day,#v-today>.finish,#v-today>.hist,#v-today>p{grid-column:1/-1}
+.task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;box-shadow:var(--sh1);transition:box-shadow .3s,border-color .3s,background .3s}
+.task:hover{box-shadow:var(--sh2)}
+.task.done{background:var(--done);border-color:light-dark(#d5dcc0,#2a3d30)}
+.task.flash{animation:flash 1.6s ease}
+@keyframes flash{30%{border-color:var(--gold);box-shadow:0 0 0 4px #c9ad7a55,var(--sh2)}}
+.when{grid-row:span 3;text-align:center;width:56px;padding-top:2px}
+.when b{display:block;font:700 26px/1 var(--font);color:var(--gold);font-variant-numeric:tabular-nums}
+.when small{color:var(--mute);font-size:12px}
+.chip{display:inline-block;font-size:12px;color:var(--olive);font-weight:600}
+.task h3{font-size:19px;margin-top:1px}
 .task p{margin:2px 0;color:var(--mute);font-size:15px}
-.pg{color:var(--ink);font-weight:600}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
-.btn{font:600 15px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
-.btn.ok{background:var(--gold);border-color:var(--gold);color:#1a1307}
-.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.clock{font:600 20px "IBM Plex Sans Arabic";min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.cnt{font-weight:700;min-width:64px;text-align:center}
-.none{color:var(--mute);font-style:normal}
-.finish{margin-top:18px;padding:16px;border-radius:14px;background:var(--deep);color:#f3efe2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pg{color:var(--ink);font-weight:500}
+.none{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{font:600 14px var(--font);min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold2);box-shadow:var(--sh1)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#f5f0e6}
+:root.dk .btn.pri{background:var(--gold2);border-color:var(--gold2);color:#141a26}
+.btn.ok{background:linear-gradient(180deg,#d9c193,#bf9f64);border-color:#b4955b;color:#1d1608}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.nav button:focus-visible,.fcard:focus-visible,.seg button:focus-visible,.ico:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.clock{font:600 18px var(--font);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.cnt{font-weight:700;min-width:60px;text-align:center}
+.finish{padding:18px 22px;border-radius:var(--r);background:var(--deep);color:#ece5d6;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1px solid #ffffff14;box-shadow:var(--sh1)}
 .finish p{margin:0;font-size:15px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
-th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-th{background:var(--deep);color:#f3efe2;font-weight:600}
-tr.today td{background:var(--done)}
-form{display:grid;gap:14px;max-width:560px}
-fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:12px}
-legend{font-weight:600;padding:0 6px;color:var(--green)}
-label{display:grid;gap:4px;font-weight:600}
+.hist{font-size:14px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width .6s}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:var(--r);overflow:hidden;font-size:15px;border:1px solid var(--line);box-shadow:var(--sh1)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--bg2);color:var(--mute);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+tr.today td{background:var(--goldbg)}
+/* settings */
+form{display:grid;gap:14px}
+#f{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));align-items:start}
+#f>.acts,#f>.note{grid-column:1/-1}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;display:grid;gap:12px;background:var(--card);box-shadow:var(--sh1);margin:0}
+legend{font-weight:700;padding:0 8px;color:var(--ink)}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
 label small{font-weight:400;color:var(--mute)}
-input,select{font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.method section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
-.method h3{font-size:22px;color:var(--green)}
-.method p,.method li{color:var(--ink);font-size:15.5px}
-.note{font-size:14px;color:var(--mute);margin-top:12px}
-.hist{margin-top:16px;font-size:14px;color:var(--mute)}
-.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select{font:16px var(--font);padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);min-height:44px}
+/* method */
+#v-method.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+#v-method>.note{grid-column:1/-1}
+.method section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh1)}
+.method h3{font-size:20px;margin:4px 0 6px}
+.method p,.method li{font-size:15.5px}
+/* mushaf */
+#v-mushaf.on{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;grid-auto-flow:row dense}
+#v-mushaf>.mbar,#v-mushaf>.mhead,#v-mushaf>p.note{grid-column:1/-1}
+#v-mushaf>.mushaf{grid-column:1;grid-row:span 6}
+#v-mushaf>.taf,#v-mushaf>.audio{grid-column:2;margin:0}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mbar input{width:90px;text-align:center}
-.mhead{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
-.mushaf{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px clamp(14px,4vw,34px);box-shadow:inset 0 0 0 6px light-dark(#f3ecd8,#16241f)}
-.mushaf .qt{direction:rtl;text-align:justify;text-align-last:center;font:clamp(22px,5.2vw,28px)/2.15 "Amiri Quran","Amiri",serif;margin:0;color:var(--ink)}
-.sh{direction:rtl;text-align:center;font:700 22px "Amiri",serif;color:var(--green);border:1px solid var(--gold);border-radius:10px;padding:6px;margin:10px 0 6px;background:light-dark(#f6efdc,#1a2a24)}
+.mhead{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;gap:8px;flex-wrap:wrap}
+.mushaf{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px clamp(16px,3vw,40px);box-shadow:var(--sh1),inset 0 0 0 7px light-dark(#f6efdf,#121e33),inset 0 0 0 8px var(--line2)}
+.mushaf .qt{direction:rtl;text-align:justify;text-align-last:center;font:clamp(22px,2.2vw,29px)/2.2 "Amiri Quran","Amiri",serif;margin:0;color:var(--ink)}
+.sh{direction:rtl;text-align:center;font:700 22px "Amiri",serif;color:var(--green);border:1px solid var(--line2);border-radius:12px;padding:6px;margin:12px 0 6px;background:var(--bg2)}
 .bs{direction:rtl;text-align:center;font:24px/2 "Amiri Quran","Amiri",serif;margin-bottom:4px}
-.ay{cursor:default;border-radius:6px;transition:background .2s}
+.ay{border-radius:6px;transition:background .25s}
 .ay .n{color:var(--gold);font-family:"Amiri",serif;font-size:.85em;white-space:nowrap}
-.test .ay{cursor:pointer;color:transparent;background:light-dark(#e9e2cc,#22352f);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.test .ay .n{color:var(--gold)}
-.test .ay.show{color:var(--ink);background:none}
-.taf{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.taf h3{font-size:22px;color:var(--green);margin-bottom:4px}
-.tf{direction:rtl;text-align:right;border-top:1px solid var(--line);padding:10px 0;font:17px/1.9 "IBM Plex Sans Arabic",sans-serif;scroll-margin-top:70px}
-.tf.hl{background:light-dark(#fbf3df,#1c2c26)}
+.ay.playing{background:var(--goldbg)}
+.test .ay{cursor:pointer;color:transparent;background:var(--bg2);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.test .ay .n{color:var(--gold)}.test .ay.show{color:var(--ink);background:none}
+.taf,.audio{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh1)}
+.taf h3,.audio h3{font-size:18px;margin-bottom:6px}
+.tf{direction:rtl;text-align:right;border-top:1px solid var(--line);padding:10px 0;font:16px/1.9 var(--font);scroll-margin-top:90px}
+.tf.hl{background:var(--goldbg)}
 .tf b{color:var(--gold);font-family:Amiri,serif}
-.tf .in{color:var(--mute);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.tf .in{color:var(--mute);font-size:14.5px;background:var(--bg2);border-radius:10px;padding:8px 10px;margin-bottom:6px}
 .tf p{margin:0 0 6px}
-.audio{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.audio h3{font-size:20px;margin-bottom:6px}
-.player{position:fixed;inset-inline:0;bottom:0;z-index:9;background:var(--deep);color:#f3efe2;padding:10px max(4vw,12px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;box-shadow:0 -4px 18px #0004}
-.player[hidden]{display:none}.player audio{flex:1 1 260px;min-width:0;height:40px}.player b{font-family:Amiri,serif;font-size:19px}.player label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px}.player input{min-height:0;width:20px;height:20px}
-body.playing main{padding-bottom:120px}
-.qbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,4vw,28px);margin:10px 0}
-.qv{direction:rtl;text-align:center;font:clamp(22px,5.4vw,28px)/2.1 "Amiri Quran","Amiri",serif;margin:6px 0}
+#mtf{max-height:62vh;overflow:auto;padding-inline-end:6px}
+.rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.today-tag{background:var(--goldbg);color:var(--gold);border:1px solid var(--gold2);border-radius:999px;padding:2px 10px;font-weight:600;font-size:12px}
+/* test */
+#v-test{max-width:820px;margin:0 auto}
+.qbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px clamp(14px,3vw,30px);margin:10px 0;box-shadow:var(--sh1)}
+.qv{direction:rtl;text-align:center;font:clamp(22px,2.4vw,29px)/2.1 "Amiri Quran","Amiri",serif;margin:6px 0}
 .qv .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--gold);color:var(--gold)}
-.qans{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.opts .btn{justify-content:center;font:22px/1.6 "Amiri Quran","Amiri",serif;min-height:52px}
-.opts .btn.good{background:#2e7d5b;border-color:#2e7d5b;color:#fff}.opts .btn.badc{background:#a8432f;border-color:#a8432f;color:#fff}
-.chk{display:flex;flex-wrap:wrap;gap:6px 14px}.chk label{display:flex;gap:6px;align-items:center;font-weight:400}.chk input{min-height:0;width:20px;height:20px}
-.score{font:700 clamp(30px,7vw,44px)/1.1 Amiri,serif;color:var(--green)}
-.qbar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold)}
-.today-tag{background:var(--gold);color:#1a1307;border-radius:8px;padding:2px 8px;font-weight:600;font-size:13px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute)}.fort{font-size:11px}.fort svg{height:62px}}
-@media(prefers-reduced-motion:reduce){.bar i,.ay{transition:none}}
+.qans{border-top:1px dashed var(--line2);margin-top:10px;padding-top:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.opts .btn{justify-content:center;font:22px/1.6 "Amiri Quran","Amiri",serif;min-height:54px;border-radius:14px}
+.opts .btn.good{background:#56744a;border-color:#56744a;color:#fff}.opts .btn.badc{background:#a8573e;border-color:#a8573e;color:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:6px 16px}.chk label{display:flex;gap:6px;align-items:center;font-weight:500}.chk input{min-height:0;width:18px;height:18px}
+.score{font:700 clamp(30px,4vw,46px)/1.1 var(--font);color:var(--gold)}
+.qbar{height:5px;background:var(--line);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold)}
+/* heart */
+.hwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px 28px;align-items:start;grid-auto-flow:row dense}
+.hwrap>*{grid-column:2}
+.hwrap>.himg{grid-column:1;grid-row:1/span 14}
+.himg{position:relative;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2)}
+.himg img{display:block;width:100%;height:auto}
+.himg svg{position:absolute;inset:0;width:100%;height:100%}
+.himg .m{cursor:pointer}.himg .m path{fill:#fff0;stroke:none;transition:fill .35s;pointer-events:all}
+.himg .m:hover path{fill:#c9ad7a40}
+.himg .m.on path{fill:#e2b25a;mix-blend-mode:multiply;opacity:.85}
+.himg .m.sug path{fill:#f3d58a40;mix-blend-mode:multiply}
+.himg .tk{fill:#56744a;stroke:#fff;stroke-width:2}.himg .tkp{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:6px 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px;border:1px solid var(--line)}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;margin-top:10px;max-height:46vh;overflow:auto}
+.slist button{font:500 14px var(--font);min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 8px;text-align:start}
+.slist button.on{background:var(--goldbg);border-color:var(--gold2);color:var(--ink);font-weight:700}
+.slist button.sug{border:1.5px dashed var(--gold2)}
+/* player */
+.player{position:fixed;inset-inline:0;bottom:0;z-index:30;background:#0f1b2df2;backdrop-filter:blur(12px);color:#ece5d6;padding:10px max(3vw,12px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid #ffffff1a}
+.player[hidden]{display:none}.player audio{flex:1 1 260px;min-width:0;height:40px}.player b{font-size:16px}
+.player label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px}.player input{min-height:0;width:18px;height:18px}
+.player .btn{background:transparent;color:#ece5d6;border-color:#ffffff33}
+body.playing main{padding-bottom:130px}
+/* responsive */
+@media(max-width:1100px){.forts{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.fcard{scroll-snap-align:start}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .stat:nth-child(n+4){display:none}}
+@media(max-width:900px){#v-mushaf.on{grid-template-columns:1fr}#v-mushaf>.mushaf,#v-mushaf>.taf,#v-mushaf>.audio{grid-column:1;grid-row:auto}.hwrap{grid-template-columns:1fr}.hwrap>*,.hwrap>.himg{grid-column:1;grid-row:auto}.nav{justify-content:flex-start}}
+@media(max-width:720px){.hin{flex-wrap:wrap;gap:8px 12px}.brand span{font-size:16px}.nav{order:3;flex-basis:100%;margin:0 -6px}.hero{height:clamp(500px,125vw,600px)}.hero-in{justify-content:flex-end;padding-bottom:58px}.hero-copy{padding:14px 16px;background:light-dark(#fffaf0d9,#0b1322cc)}.hero-copy .lead,.hero-copy .eyebrow{display:none}.hero h1{font-size:34px}.hero-cta{margin-top:10px}.hero-cta .btn{min-height:40px;padding:6px 14px}.forts-sec{margin-top:-40px}.hero-media img{object-position:24% 50%}.hero-in{padding-top:18px}.hero-copy{padding:16px 18px}.lead{font-size:15px}.stats{gap:8px}.stat{padding:10px 12px}.stat span{font-size:12px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+.i-moon{display:none}:root.dk .i-sun{display:none}:root.dk .i-moon{display:block}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<div class="hrow"><div><h1 id="h-title"></h1><p id="h-sub"></p></div>
-<div class="lang" role="group" aria-label="Language"><button data-lang="ar">العربية</button><button data-lang="tr">Türkçe</button></div></div>
-<div class="forts" id="forts"></div>
-<div class="prog" id="prog"></div>
-<div class="sync" id="sync" role="status"></div>
+<header class="hdr"><div class="hin">
+<button class="brand" data-v="today"><img src="assets/mini3-day.webp" alt="" width="38" height="38"><span id="h-brand"></span></button>
+<nav id="nav" class="nav" aria-label="Sections"></nav>
+<div class="tools"><div class="lang seg" role="group" aria-label="Language"><button data-lang="ar">العربية</button><button data-lang="tr">Türkçe</button></div>
+<button class="ico" id="theme-btn" type="button" aria-label="Theme"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/></svg></span></button></div>
 </div></header>
-<nav id="nav"></nav>
+<section class="hero" id="hero"><div class="hero-media" aria-hidden="true">
+<img class="h-day" src="assets/hero-day.webp" alt="" fetchpriority="high"><img class="h-day-lit" src="assets/hero-day_lit.webp" alt="" loading="lazy"><img class="h-night" src="assets/hero-night.webp" alt="" loading="lazy"><img class="h-night-lit" src="assets/hero-night_lit.webp" alt="" loading="lazy"></div>
+<div class="hero-in"><div class="hero-copy"><p class="eyebrow" id="h-eyebrow"></p><h1 id="h-title"></h1><p class="lead" id="h-sub"></p><div class="hero-cta" id="hero-cta"></div></div>
+</div></section>
+<section class="forts-sec"><div class="wrap"><div class="stats" id="prog"></div><div class="sec-head"><h2 id="forts-h"></h2><span class="note" id="forts-sub" style="margin:0"></span></div><div class="forts" id="forts"></div><div class="sync" id="sync" role="status"></div></div></section>
 <main><div class="wrap">
 <section class="view on" id="v-today"></section>
 <section class="view" id="v-week"></section>
 <section class="view" id="v-mushaf"></section>
 <section class="view" id="v-test"></section>
+<section class="view" id="v-heart"></section>
 <section class="view method" id="v-method"></section>
 <section class="view" id="v-settings"></section>
 </div></main>
@@ -138,11 +252,13 @@ const SN=["الفاتحة","البقرة","آل عمران","النساء","ال
 const ST=["Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide","En'âm","A'râf","Enfâl","Tevbe","Yûnus","Hûd","Yûsuf","Ra'd","İbrâhîm","Hicr","Nahl","İsrâ","Kehf","Meryem","Tâhâ","Enbiyâ","Hac","Mü'minûn","Nûr","Furkân","Şuarâ","Neml","Kasas","Ankebût","Rûm","Lokmân","Secde","Ahzâb","Sebe'","Fâtır","Yâsîn","Sâffât","Sâd","Zümer","Mü'min","Fussilet","Şûrâ","Zuhruf","Duhân","Câsiye","Ahkâf","Muhammed","Fetih","Hucurât","Kâf","Zâriyât","Tûr","Necm","Kamer","Rahmân","Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine","Saf","Cuma","Münâfikûn","Teğâbün","Talâk","Tahrîm","Mülk","Kalem","Hâkka","Meâric","Nûh","Cin","Müzzemmil","Müddessir","Kıyâmet","İnsân","Mürselât","Nebe'","Nâziât","Abese","Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc","Târık","A'lâ","Gâşiye","Fecr","Beled","Şems","Leyl","Duhâ","İnşirâh","Tîn","Alak","Kadir","Beyyine","Zilzâl","Âdiyât","Kâria","Tekâsür","Asr","Hümeze","Fîl","Kureyş","Mâûn","Kevser","Kâfirûn","Nasr","Tebbet","İhlâs","Felak","Nâs"];
 const SA=true;
 const REC={ayman:19,wadie:136,minshawi:111};
+const AYA={ayman:"https://everyayah.com/data/Ayman_Sowaid_64kbps/",minshawi:"https://everyayah.com/data/Minshawy_Murattal_128kbps/"};
 const MP3={ayman:"https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/",wadie:"https://cdn.mp3quran.net/audio/wadee-yamani/r1/",minshawi:"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/"};
 const SA_AR=SA?"التقدم محفوظ في هذا المتصفح بلا مدة محددة؛ خذ نسخة احتياطية من الإعدادات.":"التقدم محفوظ على هذا الجهاز فقط.",SA_TR=SA?"İlerlemen bu tarayıcıda süresiz kayıtlı; ayarlardan yedek al.":"İlerlemen yalnızca bu cihazda kayıtlı.";
 const L={
-ar:{dir:"rtl",title:"الحصون الخمسة",sub:"برنامجك اليومي لحفظ القرآن الكريم على طريقة د. سعيد أبو العلا حمزة",
-tabs:{today:"اليوم",week:"الأسبوع",mushaf:"المصحف",test:"السَّبر",method:"الطريقة",settings:"الإعدادات"},
+ar:{dir:"rtl",title:"الحصون الخمسة",sub:"برنامجك اليومي لحفظ القرآن الكريم على طريقة د. سعيد أبو العلا حمزة",brand:"الحصون الخمسة",eyebrow:"منصة يومية لحفظ القرآن الكريم وتثبيته",fortsH:"حصون اليوم",fortsSub:"يضيء كل حصن عند إتمام مهامه، ويضيء الحصن الكبير عند اكتمالها كلها",ctaGo:"ابدأ مهام اليوم",ctaMu:"افتح المصحف",st:{pages:"صفحة محفوظة",juz:"جزءًا تقريبًا",today:"مهام اليوم",streak:"أيام متتالية",surahs:"سورة مكتملة"},allLit:"اكتملت الحصون الخمسة اليوم",themeL:"الوضع النهاري",themeD:"الوضع الليلي",
+tabs:{today:"اليوم",week:"الأسبوع",mushaf:"المصحف",test:"السَّبر",heart:"القلب",method:"الطريقة",settings:"الإعدادات"},
+hr:{h:"قلبي مع القرآن",dua:"رَبِّ زِدْنِي عِلْمًا",hint:"اضغط على اسم السورة في القلب عندما تتم حفظها فيتلوّن ويظهر ✓. اضغط مرة أخرى لإلغاء التأشير.",prog:(n,p)=>`حفظت ${n} سورة من ١١٤ · امتلأ القلب ${p}٪`,sug:n=>`${n} سورة اكتملت صفحاتها في برنامجك ولم تؤشّر عليها بعد`,sugBtn:"أشّر عليها كلها",list:"قائمة السور",full:"ما شاء الله! امتلأ القلب: أتممت حفظ القرآن الكريم كله. اللهم اجعله حجة لك.",legend:["محفوظة","اكتملت صفحاتها، تنتظر تأشيرك","لم تُحفظ بعد"],miss:"غير موجودة في الصورة:"},
 ts:{h:"اختبار الحفظ (السَّبر)",scope:"من أين الأسئلة؟",mem:"كل ما حفظته",near:"آخر ٢٠ صفحة حفظتها",range:"نطاق صفحات أحدده",from:"من صفحة",to:"إلى صفحة",count:"عدد الأسئلة",types:"أنواع الأسئلة",ty:{complete:"أكمل الآية",blank:"املأ الفراغ",next:"الآية التالية",prev:"الآية السابقة",surah:"من أي سورة؟"},
 q:{complete:"أكمل الآية:",blank:"اختر الكلمة الناقصة:",next:"اقرأ الآية التي بعد هذه الآية:",prev:"اقرأ الآية التي قبل هذه الآية:",surah:"من أي سورة هذه الآية؟"},
 start:"ابدأ الاختبار",reveal:"أظهر الجواب",right:"أصبت ✓",wrong:"أخطأت ✗",nextQ:"السؤال التالي",finish:"عرض النتيجة",ok:"إجابة صحيحة ✓",bad:"الإجابة الصحيحة:",of:(i,n)=>`السؤال ${i} من ${n}`,
@@ -151,7 +267,7 @@ days:["السبت","الأحد","الإثنين","الثلاثاء","الأرب�
 forts:["القراءة والاستماع","التحضير","مراجعة البعيد","مراجعة القريب","الحفظ الجديد"],
 fortN:["الحصن الأول","الحصن الثاني","الحصن الثالث","الحصن الرابع","الحصن الخامس"],
 tt:{pre:"التحضير القَبْلي",new:"الحفظ الجديد",near:"مراجعة القريب",far:"مراجعة البعيد",week:"التحضير الأسبوعي",read:"القراءة المستمرة",listen:"الاستماع المنهجي",night:"التحضير الليلي"},
-td:{pre:r=>`اقرأ ${r} من المصحف حدرًا بتركيز، قبل الحفظ مباشرة.`,new:r=>`احفظ ${r} بتطبيق أركان الحفظ السليم.`,near:(r,c)=>`راجع حدرًا ${c} صفحة: ${r}.`,far:(r,c,d)=>`مراجعة يوم ${d}، ${c} صفحة: ${r}.`,week:r=>`اقرأ مرة واحدة صفحات الأسبوع القادم: ${r}.`,read:j=>`اقرأ ${j.length>1?"الجزأين":"الجزء"} ${j.join(" و")} حدرًا.`,listen:(h,j)=>`استمع إلى الحزب ${h} (الجزء ${j}) مرتلًا.`,night:r=>`قبل النوم: استمع إلى ${r} نحو ١٠ مرات، ثم كررها ١٥ دقيقة بترتيل سريع نسبيًا.`},
+td:{pre:r=>`اقرأ ${r} من المصحف ${SP()} بتركيز، قبل الحفظ مباشرة.`,new:r=>`احفظ ${r} بتطبيق أركان الحفظ السليم.`,near:(r,c)=>`راجع ${SP()} ${c} صفحة: ${r}.`,far:(r,c,d)=>`مراجعة يوم ${d} ${SP()}، ${c} صفحة: ${r}.`,week:r=>`اقرأ مرة واحدة صفحات الأسبوع القادم: ${r}.`,read:j=>`اقرأ ${j} ${SP()}.`,listen:(h,j)=>`استمع إلى ${j} مرتلًا (نصف جزء، الحزب ${h}).`,night:r=>`قبل النوم: استمع إلى ${r} نحو ١٠ مرات، ثم كررها ١٥ دقيقة بترتيل سريع نسبيًا.`},
 pg:"ص",min:"دقيقة",timer:"مؤقت",stop:"إيقاف",ended:"انتهى",rep:"+١ تكرار",done:"تم ✓",undo:"تراجع",none:"لا يوجد بعد في هذه المرحلة.",open:"افتح في المصحف",listen:"استمع",
 todayPage:p=>`صفحة الحفظ اليوم: ${p}`,left:m=>`المتبقي نحو ${m} دقيقة`,fin:"أتممت حفظ ما اخترته، الحمد لله",
 close:"إنهاء اليوم",closed:"أنهيت يومك وسُجّل. بارك الله في حفظك، ويظهر برنامج الغد تلقائيًا.",closeHint:"عند الانتهاء سجّل يومك لينتقل البرنامج إلى الصفحة التالية.",allDone:"أتممت مهام اليوم كلها.",undoClose:"تراجع عن إنهاء اليوم",
@@ -159,11 +275,12 @@ hist:(n,d)=>`أيام مسجّلة: ${n} · آخرها ${d}`,prog:(n,t,j)=>`حف
 sync:{cloud:"التقدم محفوظ في حسابك على Claude، ويظهر على أي جهاز تفتح منه الصفحة.",local:SA_AR,saving:"جارٍ الحفظ…",err:"تعذّر الحفظ في حسابك الآن؛ التقدم محفوظ على هذا الجهاز وسيُعاد المحاولة."},
 setup:"ابدأ بضبط الإعدادات أولًا.",
 week:{h:"جدول الأسبوع",s:"أرقام صفحات مصحف المدينة",c:["اليوم","الحفظ الجديد","مراجعة القريب","مراجعة البعيد","التحضير الليلي"],note:"الجدول يفترض أنك تحفظ كل يوم دون انقطاع. أسبوع الكتاب يبدأ السبت؛ وكل يوم من أيام الأسبوع «أنبوبة» لمراجعة البعيد تتسع لـ٤٠ صفحة. إذا زاد البعيد عن ٢٨٠ صفحة، يقسّمه البرنامج بالتساوي على الأيام السبعة."},
-mu:{prev:"السابقة",next:"التالية",go:"اذهب",page:"صفحة",juz:"الجزء",test:"اختبر نفسك",taf:"التفسير",tafOff:"إخفاء التفسير",tafH:"التفسير",tafAr:"التفسير الميسر (عربي)",tafTr:"المختصر في التفسير (تركي)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: مركز تفسير للدراسات القرآنية، الترجمة التركية (من QuranEnc عبر مكتبة QUL لدى Tarteel).",tafIntro:"عن السورة",tafLoading:"جارٍ تحميل التفسير…",tafErr:"تعذّر تحميل التفسير. حاول مرة أخرى.",tafHint:"اضغط على أي آية في المصحف لتنتقل إلى تفسيرها.",tafSrc:"التفسير الميسر: نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف (النص من مكتبة QUL لدى Tarteel).",testOff:"أظهر الآيات",testHint:"الآيات مخفية: اضغط على الآية لتظهر، وسمّع من حفظك قبل أن تكشفها.",today:"صفحة اليوم",audio:"الاستماع",loop:"تكرار السورة",audioNoteSA:"التسجيل من موقع mp3quran.net. أيمن سويد: المصحف المعلم؛ وديع اليمني والمنشاوي: المصحف المرتل.",audioNote:"يُفتح التسجيل في موقع surahquran.com في نافذة جديدة؛ هذه الصفحة لا تسمح بتشغيل الصوت من مواقع أخرى داخلها.",loading:"جارٍ تحميل المصحف…",err:"تعذّر تحميل المصحف. أعد فتح الصفحة.",src:"نص المصحف: الرسم العثماني برواية حفص (من موسوعة القرآن الكريم QuranEnc)، مقسّم على صفحات مصحف المدينة. الخط: Amiri Quran."},
+mu:{rpH:"تكرار الآيات",rpFrom:"من آية",rpTo:"إلى آية",rpEach:"كرّر كل آية",rpAll:"كرّر المقطع كله",rpRec:"القارئ",rpTimes:"مرة",rpStart:"▶ ابدأ التكرار",rpStop:"■ إيقاف",rpNow:(a,r,n,l,m)=>`الآية ${a} · التكرار ${r} من ${n}${m>1?` · الدورة ${l} من ${num(m)}`:""}`,rpDone:"انتهى التكرار.",rpNote:"صوت كل آية من موقع everyayah.com؛ وديع اليمني غير متوفر آيةً آية، لذلك التكرار بصوت أيمن سويد أو المنشاوي.",rpOnly:"تكرار الآيات يعمل في نسخة الموقع على GitHub، لأن هذه الصفحة لا تسمح بتشغيل الصوت من مواقع أخرى.",prev:"السابقة",next:"التالية",go:"اذهب",page:"صفحة",juz:"الجزء",test:"اختبر نفسك",taf:"التفسير",tafOff:"إخفاء التفسير",tafH:"التفسير",tafAr:"التفسير الميسر (عربي)",tafTr:"المختصر في التفسير (تركي)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: مركز تفسير للدراسات القرآنية، الترجمة التركية (من QuranEnc عبر مكتبة QUL لدى Tarteel).",tafIntro:"عن السورة",tafLoading:"جارٍ تحميل التفسير…",tafErr:"تعذّر تحميل التفسير. حاول مرة أخرى.",tafHint:"اضغط على أي آية في المصحف لتنتقل إلى تفسيرها.",tafSrc:"التفسير الميسر: نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف (النص من مكتبة QUL لدى Tarteel).",testOff:"أظهر الآيات",testHint:"الآيات مخفية: اضغط على الآية لتظهر، وسمّع من حفظك قبل أن تكشفها.",today:"صفحة اليوم",audio:"الاستماع",loop:"تكرار السورة",audioNoteSA:"التسجيل من موقع mp3quran.net. أيمن سويد: المصحف المعلم؛ وديع اليمني والمنشاوي: المصحف المرتل.",audioNote:"يُفتح التسجيل في موقع surahquran.com في نافذة جديدة؛ هذه الصفحة لا تسمح بتشغيل الصوت من مواقع أخرى داخلها.",loading:"جارٍ تحميل المصحف…",err:"تعذّر تحميل المصحف. أعد فتح الصفحة.",src:"نص المصحف: الرسم العثماني برواية حفص (من موسوعة القرآن الكريم QuranEnc)، مقسّم على صفحات مصحف المدينة. الخط: Amiri Quran."},
 rec:{ayman:"أيمن سويد",wadie:"وديع اليمني",minshawi:"محمد صديق المنشاوي"},h:["النصف الأول من","النصف الثاني من"],hs:["(النصف ١)","(النصف ٢)"],
-set:{order:"ترتيب الحفظ",fwd:"من البداية إلى آخر المصحف (كما في الكتاب)",back:"الأجزاء الأخيرة أولًا",k:"عدد الأجزاء الأخيرة التي تبدأ بها",kh:"مثلًا ٥: الأجزاء ٣٠ ثم ٢٩ ثم ٢٨ ثم ٢٧ ثم ٢٦",inner:"داخل كل جزء",end:"من آخر الجزء (السور القصيرة أولًا)",beg:"من أول الجزء",start:"صفحة البداية للحفظ من الأول",starth:"في الترتيب الثاني تكمل منها بعد الأجزاء الأخيرة. الكتاب يبدأ من الصفحة ٣.",n:"عدد الصفحات التي حفظتها حتى الآن بهذا الترتيب",nh:"اكتب ٠ إن كنت تبدأ اليوم. تغيير الترتيب يغيّر الصفحات التي تُحسب محفوظة.",ppd:"مقدار الحفظ اليومي",ph:"نصف وجه (نصف صفحة)",p1:"صفحة واحدة (كما في الكتاب)",p2:"صفحتان",rj:"القراءة المستمرة يوميًا",r2:"جزآن (ختمة كل نصف شهر)",r1:"جزء واحد (ختمة كل شهر)",rp:"تبدأ قراءتك اليوم من الجزء",hp:"يبدأ استماعك اليوم من الحزب",rec:"القارئ",g1:"الحفظ",g2:"القراءة والاستماع",save:"حفظ الإعدادات",reset:"مسح كل التقدم",sure:"اضغط مرة أخرى للتأكيد",resetMsg:"سيُمسح كل التقدم المسجل.",resetDone:"تم المسح.",saved:"حُفظت الإعدادات.",bk:"نسخة احتياطية",bkH:"تقدمك محفوظ في هذا المتصفح. احفظ نسخة في ملف بين حين وآخر، وتقدر ترجعها هنا أو على جهاز آخر.",bkSave:"حفظ نسخة في ملف",bkLoad:"استرجاع من ملف",bkSaved:"تم تنزيل الملف.",bkErr:"هذا الملف ليس نسخة صحيحة من البرنامج.",preview:(a,b,c)=>`ترتيبك: تبدأ بـ ${a}، ثم ${b}… المجموع ${c} صفحة.`}},
-tr:{dir:"ltr",title:"Beş Kale",sub:"Dr. Saîd Ebü'l-Alâ Hamza'nın yöntemiyle günlük Kur'an ezber programın",
-tabs:{today:"Bugün",week:"Hafta",mushaf:"Mushaf",test:"Sınav",method:"Yöntem",settings:"Ayarlar"},
+set:{custom:"مسار أختاره بنفسي",pathH:"رتّب مراحل حفظك. كل مرحلة من سورة إلى سورة: إذا كانت الأولى قبل الثانية في المصحف تحفظ نزولًا (مثل الملك ← المرسلات)، وإذا كانت بعدها تحفظ السور من الأخيرة صعودًا (مثل الناس ← النبأ، كل سورة من أولها).",pathAdd:"+ أضف مرحلة",pFrom:"من سورة",pTo:"إلى سورة",pDel:"احذف المرحلة",rest:"بعد انتهاء المراحل أكمل بقية المصحف من صفحة البداية",speed:"طريقة القراءة في التحضير والمراجعة والقراءة المستمرة",speedh:"الكتاب يوصي بالحدر؛ والوقت المقدّر يزيد مع التدوير والتحقيق.",sp:{hadr:"الحدر (سريع)",tadwir:"التدوير (متوسط)",tahqiq:"التحقيق (متأنٍّ)"},order:"ترتيب الحفظ",fwd:"من البداية إلى آخر المصحف (كما في الكتاب)",back:"الأجزاء الأخيرة أولًا",k:"عدد الأجزاء الأخيرة التي تبدأ بها",kh:"مثلًا ٥: الأجزاء ٣٠ ثم ٢٩ ثم ٢٨ ثم ٢٧ ثم ٢٦",inner:"داخل كل جزء",end:"من آخر الجزء (السور القصيرة أولًا)",beg:"من أول الجزء",start:"صفحة البداية للحفظ من الأول",starth:"في الترتيب الثاني تكمل منها بعد الأجزاء الأخيرة. الكتاب يبدأ من الصفحة ٣.",n:"عدد الصفحات التي حفظتها حتى الآن بهذا الترتيب",nh:"اكتب ٠ إن كنت تبدأ اليوم. تغيير الترتيب يغيّر الصفحات التي تُحسب محفوظة.",ppd:"مقدار الحفظ اليومي",ph:"نصف وجه (نصف صفحة)",p1:"صفحة واحدة (كما في الكتاب)",p2:"صفحتان",rj:"القراءة المستمرة يوميًا",r2:"جزآن (ختمة كل نصف شهر)",r1:"جزء واحد (ختمة كل شهر)",rh:"نصف جزء (ختمة كل شهرين)",rph:"من",h1o:"النصف الأول",h2o:"النصف الثاني",rp:"تبدأ قراءتك اليوم من الجزء",hp:"يبدأ استماعك اليوم من الحزب",rec:"القارئ",g1:"الحفظ",g2:"القراءة والاستماع",save:"حفظ الإعدادات",reset:"مسح كل التقدم",sure:"اضغط مرة أخرى للتأكيد",resetMsg:"سيُمسح كل التقدم المسجل.",resetDone:"تم المسح.",saved:"حُفظت الإعدادات.",bk:"نسخة احتياطية",bkH:"تقدمك محفوظ في هذا المتصفح. احفظ نسخة في ملف بين حين وآخر، وتقدر ترجعها هنا أو على جهاز آخر.",bkSave:"حفظ نسخة في ملف",bkLoad:"استرجاع من ملف",bkSaved:"تم تنزيل الملف.",bkErr:"هذا الملف ليس نسخة صحيحة من البرنامج.",preview:(a,b,c)=>`ترتيبك: تبدأ بـ ${a}، ثم ${b}… المجموع ${c} صفحة.`}},
+tr:{dir:"ltr",title:"Beş Kale",sub:"Dr. Saîd Ebü'l-Alâ Hamza'nın yöntemiyle günlük Kur'an ezber programın",brand:"Beş Kale",eyebrow:"Günlük Kur'an ezber ve tekrar platformu",fortsH:"Bugünün kaleleri",fortsSub:"Her kale görevleri bitince aydınlanır; hepsi bitince büyük kale ışıl ışıl olur",ctaGo:"Bugünün görevlerine başla",ctaMu:"Mushafı aç",st:{pages:"ezberlenen sayfa",juz:"cüz (yaklaşık)",today:"bugünkü görevler",streak:"art arda gün",surahs:"tamamlanan sure"},allLit:"Bugün beş kalenin hepsi tamamlandı",themeL:"Gündüz modu",themeD:"Gece modu",
+tabs:{today:"Bugün",week:"Hafta",mushaf:"Mushaf",test:"Sınav",heart:"Kalp",method:"Yöntem",settings:"Ayarlar"},
+hr:{h:"Kalbim Kur'an ile",dua:"رَبِّ زِدْنِي عِلْمًا",hint:"Bir sureyi ezberlemeyi bitirince adına dokun; renklenir ve kalp sure sure dolar. İşareti kaldırmak için tekrar dokun.",prog:(n,p)=>`114 sureden ${n} sure ezberlendi · kalp %${p} doldu`,sug:n=>`Programına göre sayfaları tamamlanmış ama henüz işaretlenmemiş ${n} sure var`,sugBtn:"Hepsini işaretle",list:"Sure listesi",full:"Mâşâallah! Kalp doldu: Kur'an-ı Kerîm'in tamamını ezberledin. Allah onu senin lehine hüccet kılsın.",legend:["Ezberlendi","Sayfaları tamam, işaretini bekliyor","Henüz ezberlenmedi"],miss:"Resimde olmayan sureler:"},
 ts:{h:"Ezber sınavı (sebr)",scope:"Sorular nereden?",mem:"Ezberlediğim her yer",near:"Son ezberlediğim 20 sayfa",range:"Seçtiğim sayfa aralığı",from:"Başlangıç sayfası",to:"Bitiş sayfası",count:"Soru sayısı",types:"Soru türleri",ty:{complete:"Âyeti tamamla",blank:"Boşluğu doldur",next:"Sonraki âyet",prev:"Önceki âyet",surah:"Hangi sure?"},
 q:{complete:"Âyeti tamamla:",blank:"Eksik kelimeyi seç:",next:"Bu âyetten sonraki âyeti oku:",prev:"Bu âyetten önceki âyeti oku:",surah:"Bu âyet hangi surede?"},
 start:"Sınavı başlat",reveal:"Cevabı göster",right:"Doğru bildim ✓",wrong:"Yanlış ✗",nextQ:"Sonraki soru",finish:"Sonucu göster",ok:"Doğru cevap ✓",bad:"Doğru cevap:",of:(i,n)=>`Soru ${i} / ${n}`,
@@ -172,7 +289,7 @@ days:["Cumartesi","Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma"],
 forts:["Okuma ve dinleme","Hazırlık","Uzak tekrar","Yakın tekrar","Yeni ezber"],
 fortN:["1. kale","2. kale","3. kale","4. kale","5. kale"],
 tt:{pre:"Ezber öncesi hazırlık",new:"Yeni ezber",near:"Yakın tekrar",far:"Uzak tekrar",week:"Haftalık hazırlık",read:"Sürekli okuma",listen:"Düzenli dinleme",night:"Gece hazırlığı"},
-td:{pre:r=>`Ezberden hemen önce ${r} mushaftan hadr ile, dikkatle oku.`,new:r=>`${r} ezberle; sağlam ezberin esaslarını uygula.`,near:(r,c)=>`${c} sayfayı hadr ile tekrar et: ${r}.`,far:(r,c,d)=>`${d} günü tekrarı, ${c} sayfa: ${r}.`,week:r=>`Gelecek haftanın sayfalarını bir kez oku: ${r}.`,read:j=>`${j.join(" ve ")}. cüzü hadr ile oku.`,listen:(h,j)=>`${h}. hizbi (${j}. cüz) tertil ile dinle.`,night:r=>`Uyumadan önce: ${r} yaklaşık 10 kez dinle, sonra 15 dakika nispeten hızlı tertil ile tekrar et.`},
+td:{pre:r=>`Ezberden hemen önce ${r} mushaftan ${SP()}, dikkatle oku.`,new:r=>`${r} ezberle; sağlam ezberin esaslarını uygula.`,near:(r,c)=>`${c} sayfayı ${SP()} tekrar et: ${r}.`,far:(r,c,d)=>`${d} günü tekrarı (${SP()}), ${c} sayfa: ${r}.`,week:r=>`Gelecek haftanın sayfalarını bir kez oku: ${r}.`,read:j=>`${j} ${SP()} oku.`,listen:(h,j)=>`${j} tertil ile dinle (yarım cüz, ${h}. hizb).`,night:r=>`Uyumadan önce: ${r} yaklaşık 10 kez dinle, sonra 15 dakika nispeten hızlı tertil ile tekrar et.`},
 pg:"s.",min:"dakika",timer:"Zamanlayıcı",stop:"Durdur",ended:"Bitti",rep:"+1 tekrar",done:"Tamam ✓",undo:"Geri al",none:"Bu aşamada henüz yok.",open:"Mushafta aç",listen:"Dinle",
 todayPage:p=>`Bugünün ezber sayfası: ${p}`,left:m=>`Kalan yaklaşık ${m} dakika`,fin:"Seçtiğin bölümün ezberini tamamladın, elhamdülillah",
 close:"Günü bitir",closed:"Günün kaydedildi. Allah ezberini mübarek kılsın; yarının programı kendiliğinden görünecek.",closeHint:"Bitirince gününü kaydet; program bir sonraki sayfaya geçsin.",allDone:"Bugünün bütün görevlerini tamamladın.",undoClose:"Günü bitirmeyi geri al",
@@ -180,9 +297,9 @@ hist:(n,d)=>`Kayıtlı gün: ${n} · son: ${d}`,prog:(n,t,j)=>`${t} sayfadan ${n
 sync:{cloud:"İlerlemen Claude hesabına kaydediliyor; sayfayı açtığın her cihazda görünür.",local:SA_TR,saving:"Kaydediliyor…",err:"Şu an hesabına kaydedilemedi; ilerleme bu cihazda kayıtlı, tekrar denenecek."},
 setup:"Önce ayarları yap.",
 week:{h:"Haftalık tablo",s:"Medine Mushafı sayfa numaraları",c:["Gün","Yeni ezber","Yakın tekrar","Uzak tekrar","Gece hazırlığı"],note:"Tablo her gün aksatmadan ezberlediğini varsayar. Kitapta hafta cumartesi başlar; haftanın her günü 40 sayfalık bir uzak tekrar «tüpü»dür. Uzak tekrar 280 sayfayı geçerse program onu yedi güne eşit böler."},
-mu:{prev:"Önceki",next:"Sonraki",go:"Git",page:"Sayfa",juz:"Cüz",test:"Kendini dene",taf:"Tefsir",tafOff:"Tefsiri gizle",tafH:"Tefsir",tafAr:"et-Tefsîru'l-Müyesser (Arapça)",tafTr:"El-Muhtasar fi't-Tefsîr (Türkçe)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: Tefsir Kur'an Araştırmaları Merkezi, Türkçe tercümesi (QuranEnc, Tarteel QUL kütüphanesi aracılığıyla).",tafIntro:"Sure hakkında",tafLoading:"Tefsir yükleniyor…",tafErr:"Tefsir yüklenemedi. Tekrar dene.",tafHint:"Tefsirine gitmek için mushafta bir âyete dokun.",tafSrc:"et-Tefsîru'l-Müyesser: bir grup âlim, Kral Fahd Mushaf Basım Kompleksi (metin Tarteel QUL kütüphanesinden).",testOff:"Âyetleri göster",testHint:"Âyetler gizli: göstermek için âyete dokun; açmadan önce ezberden oku.",today:"Bugünün sayfası",audio:"Dinleme",loop:"Sureyi tekrarla",audioNoteSA:"Kayıt mp3quran.net sitesinden. Eymen Süveyd: öğretici mushaf; Vedî el-Yemenî ve Minşâvî: tertil.",audioNote:"Kayıt surahquran.com sitesinde yeni pencerede açılır; bu sayfa başka sitelerden ses çalmaya izin vermiyor.",loading:"Mushaf yükleniyor…",err:"Mushaf yüklenemedi. Sayfayı yeniden aç.",src:"Mushaf metni: Hafs rivayetiyle Osmanlı hattı (QuranEnc Kur'an Ansiklopedisi), Medine Mushafı sayfalarına göre. Yazı tipi: Amiri Quran."},
+mu:{rpH:"Âyet tekrarı",rpFrom:"Bu âyetten",rpTo:"Bu âyete",rpEach:"Her âyeti tekrarla",rpAll:"Bölümün tamamını tekrarla",rpRec:"Kâri",rpTimes:"kez",rpStart:"▶ Tekrarı başlat",rpStop:"■ Durdur",rpNow:(a,r,n,l,m)=>`Âyet ${a} · tekrar ${r}/${n}${m>1?` · tur ${l}/${num(m)}`:""}`,rpDone:"Tekrar bitti.",rpNote:"Her âyetin sesi everyayah.com sitesinden; Vedî el-Yemenî âyet âyet mevcut değil, bu yüzden tekrar Eymen Süveyd veya Minşâvî sesiyle.",rpOnly:"Âyet tekrarı sitenin GitHub sürümünde çalışır; bu sayfa başka sitelerden ses çalmaya izin vermiyor.",prev:"Önceki",next:"Sonraki",go:"Git",page:"Sayfa",juz:"Cüz",test:"Kendini dene",taf:"Tefsir",tafOff:"Tefsiri gizle",tafH:"Tefsir",tafAr:"et-Tefsîru'l-Müyesser (Arapça)",tafTr:"El-Muhtasar fi't-Tefsîr (Türkçe)",tafSrcTr:"El-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm: Tefsir Kur'an Araştırmaları Merkezi, Türkçe tercümesi (QuranEnc, Tarteel QUL kütüphanesi aracılığıyla).",tafIntro:"Sure hakkında",tafLoading:"Tefsir yükleniyor…",tafErr:"Tefsir yüklenemedi. Tekrar dene.",tafHint:"Tefsirine gitmek için mushafta bir âyete dokun.",tafSrc:"et-Tefsîru'l-Müyesser: bir grup âlim, Kral Fahd Mushaf Basım Kompleksi (metin Tarteel QUL kütüphanesinden).",testOff:"Âyetleri göster",testHint:"Âyetler gizli: göstermek için âyete dokun; açmadan önce ezberden oku.",today:"Bugünün sayfası",audio:"Dinleme",loop:"Sureyi tekrarla",audioNoteSA:"Kayıt mp3quran.net sitesinden. Eymen Süveyd: öğretici mushaf; Vedî el-Yemenî ve Minşâvî: tertil.",audioNote:"Kayıt surahquran.com sitesinde yeni pencerede açılır; bu sayfa başka sitelerden ses çalmaya izin vermiyor.",loading:"Mushaf yükleniyor…",err:"Mushaf yüklenemedi. Sayfayı yeniden aç.",src:"Mushaf metni: Hafs rivayetiyle Osmanlı hattı (QuranEnc Kur'an Ansiklopedisi), Medine Mushafı sayfalarına göre. Yazı tipi: Amiri Quran."},
 rec:{ayman:"Eymen Süveyd",wadie:"Vedî el-Yemenî",minshawi:"Muhammed Sıddık el-Minşâvî"},h:["ilk yarısı","ikinci yarısı"],hs:["(1. yarı)","(2. yarı)"],
-set:{order:"Ezber sırası",fwd:"Baştan Mushafın sonuna (kitaptaki gibi)",back:"Önce son cüzler",k:"Önce ezberlenecek son cüz sayısı",kh:"Örneğin 5: 30, sonra 29, 28, 27, 26. cüz",inner:"Her cüzün içinde",end:"Cüzün sonundan (kısa sureler önce)",beg:"Cüzün başından",start:"Baştan ezber için başlangıç sayfası",starth:"İkinci sırada son cüzlerden sonra buradan devam edilir. Kitap 3. sayfadan başlar.",n:"Bu sıraya göre şimdiye kadar ezberlediğin sayfa sayısı",nh:"Bugün başlıyorsan 0 yaz. Sırayı değiştirmek ezberlenmiş sayılan sayfaları değiştirir.",ppd:"Günlük ezber miktarı",ph:"Yarım sayfa",p1:"Bir sayfa (kitaptaki gibi)",p2:"İki sayfa",rj:"Günlük sürekli okuma",r2:"İki cüz (15 günde bir hatim)",r1:"Bir cüz (ayda bir hatim)",rp:"Bugün okumaya başlayacağın cüz",hp:"Bugün dinlemeye başlayacağın hizb",rec:"Kâri",g1:"Ezber",g2:"Okuma ve dinleme",save:"Ayarları kaydet",reset:"Tüm ilerlemeyi sil",sure:"Onaylamak için tekrar bas",resetMsg:"Kayıtlı bütün ilerleme silinecek.",resetDone:"Silindi.",saved:"Ayarlar kaydedildi.",bk:"Yedek",bkH:"İlerlemen bu tarayıcıda kayıtlı. Ara sıra bir dosyaya yedek al; onu burada ya da başka bir cihazda geri yükleyebilirsin.",bkSave:"Dosyaya yedekle",bkLoad:"Dosyadan geri yükle",bkSaved:"Dosya indirildi.",bkErr:"Bu dosya programın geçerli bir yedeği değil.",preview:(a,b,c)=>`Sıran: ${a} ile başlıyorsun, sonra ${b}… toplam ${c} sayfa.`}}
+set:{custom:"Kendi belirlediğim yol",pathH:"Ezber aşamalarını sırala. Her aşama bir sureden bir sureye: ilki Mushafta önce geliyorsa ileri doğru (ör. Mülk → Mürselât), sonra geliyorsa sondan başa doğru sure sure ezberlenir (ör. Nâs → Nebe', her sure kendi başından).",pathAdd:"+ Aşama ekle",pFrom:"Bu sureden",pTo:"Bu sureye",pDel:"Aşamayı sil",rest:"Aşamalar bitince Mushafın kalanına başlangıç sayfasından devam et",speed:"Hazırlık, tekrar ve sürekli okumada okuma usulü",speedh:"Kitap hadri önerir; tedvîr ve tahkîkte tahmini süre artar.",sp:{hadr:"Hadr (hızlı)",tadwir:"Tedvîr (orta)",tahqiq:"Tahkîk (ağır)"},order:"Ezber sırası",fwd:"Baştan Mushafın sonuna (kitaptaki gibi)",back:"Önce son cüzler",k:"Önce ezberlenecek son cüz sayısı",kh:"Örneğin 5: 30, sonra 29, 28, 27, 26. cüz",inner:"Her cüzün içinde",end:"Cüzün sonundan (kısa sureler önce)",beg:"Cüzün başından",start:"Baştan ezber için başlangıç sayfası",starth:"İkinci sırada son cüzlerden sonra buradan devam edilir. Kitap 3. sayfadan başlar.",n:"Bu sıraya göre şimdiye kadar ezberlediğin sayfa sayısı",nh:"Bugün başlıyorsan 0 yaz. Sırayı değiştirmek ezberlenmiş sayılan sayfaları değiştirir.",ppd:"Günlük ezber miktarı",ph:"Yarım sayfa",p1:"Bir sayfa (kitaptaki gibi)",p2:"İki sayfa",rj:"Günlük sürekli okuma",r2:"İki cüz (15 günde bir hatim)",r1:"Bir cüz (ayda bir hatim)",rh:"Yarım cüz (iki ayda bir hatim)",rph:"Hangi yarısı",h1o:"İlk yarısı",h2o:"İkinci yarısı",rp:"Bugün okumaya başlayacağın cüz",hp:"Bugün dinlemeye başlayacağın hizb",rec:"Kâri",g1:"Ezber",g2:"Okuma ve dinleme",save:"Ayarları kaydet",reset:"Tüm ilerlemeyi sil",sure:"Onaylamak için tekrar bas",resetMsg:"Kayıtlı bütün ilerleme silinecek.",resetDone:"Silindi.",saved:"Ayarlar kaydedildi.",bk:"Yedek",bkH:"İlerlemen bu tarayıcıda kayıtlı. Ara sıra bir dosyaya yedek al; onu burada ya da başka bir cihazda geri yükleyebilirsin.",bkSave:"Dosyaya yedekle",bkLoad:"Dosyadan geri yükle",bkSaved:"Dosya indirildi.",bkErr:"Bu dosya programın geçerli bir yedeği değil.",preview:(a,b,c)=>`Sıran: ${a} ile başlıyorsun, sonra ${b}… toplam ${c} sayfa.`}}
 };
 const METHOD={
 ar:`<section><span class="chip">الحصن الأول</span><h3>القراءة المستمرة والاستماع المنهجي</h3><p>قراءة جزأين يوميًا من المصحف (ختمة كل نصف شهر) في نحو ٤٠ دقيقة بالحدر مع مراعاة التجويد قدر المستطاع. ويمكن جزء واحد يوميًا، لكن المؤلف لا يحبه لمن أراد حفظًا متقنًا. ومعها الاستماع إلى ختمة مرتلة كاملة بواقع حزب يوميًا على الأقل.</p></section>
@@ -198,6 +315,17 @@ tr:`<section><span class="chip">1. kale</span><h3>Sürekli okuma ve düzenli din
 <section><span class="chip">5. kale</span><h3>Yeni ezber</h3><p>Günde bir sayfa, sağlam ezberin esaslarına uyarak ve ezber hatalarından kaçınarak yaklaşık 15 dakikada ezberlenir. Kitapta ezber Medine Mushafı'nın 3. sayfasından başlar; 1. ve 2. sayfalar (Fâtiha ve Bakara'nın başı) hariçtir.</p></section>
 <p class="note">Dr. Saîd Ebü'l-Alâ Hamza'nın «Beş Kale Fikriyle Kur'an Ezberi» risalesinden özettir. Kitaptaki örneklerde günlük süre, güne ve namazlara dağıtılmış olarak 109 ile 135 dakika arasındadır. Son cüzlerden başlamak kitapta değil, programda bir seçenektir: aynı kaleler seçtiğin sıraya uygulanır ve «bitişik» senin sırana göre en son ezberlediklerin demektir.</p>`};
 
+const SPW={ar:{hadr:"حدرًا",tadwir:"تدويرًا",tahqiq:"تحقيقًا"},tr:{hadr:"hadr ile",tadwir:"tedvîr ile",tahqiq:"tahkîk ile"}},SPF={hadr:1,tadwir:1.3,tahqiq:1.7};
+const SP=()=>SPW[lang][(S&&S.speed)||"hadr"],SF=()=>SPF[(S&&S.speed)||"hadr"];
+const hzText=(h,n)=>{const ar=lang==="ar",J=x=>Math.ceil(x/2),half=x=>x%2?(ar?"النصف الأول من الجزء ":"")+num(J(x))+(ar?"":". cüzün ilk yarısını"):(ar?"النصف الثاني من الجزء ":"")+num(J(x))+(ar?"":". cüzün ikinci yarısını");
+  const hs=[];for(let i=0;i<n;i++)hs.push(((h-1+i)%60)+1);
+  if(n>=2&&n%2===0&&h%2===1){const js=[];for(let i=0;i<n;i+=2)js.push(num(J(hs[i])));return ar?(js.length>1?"الجزأين ":"الجزء ")+js.join(" و"):js.join(" ve ")+". cüzü"}
+  return hs.map(half).join(ar?" ثم ":", ")};
+const TKEY="husoon-theme";
+const isDark=()=>{const m=(()=>{try{return localStorage.getItem(TKEY)}catch(e){return null}})();if(m==="dark")return true;if(m==="light")return false;const a=document.documentElement.dataset.theme;if(a==="dark")return true;if(a==="light")return false;try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}};
+function applyTheme(){let m=null;try{m=localStorage.getItem(TKEY)}catch(e){}if(m)document.documentElement.dataset.theme=m;document.documentElement.classList.toggle("dk",isDark())}
+applyTheme();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
+new MutationObserver(()=>document.documentElement.classList.toggle("dk",isDark())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 const KEY="husoon5-v1";
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 let lang=(S&&S.lang)||"ar";
@@ -219,6 +347,12 @@ function seq(){
     const k=Math.min(30,Math.max(1,S.k));
     for(let j=30;j>30-k;j--){const a=uStart(j),b=j<30?uStart(j+1)-1:604;if(S.inner==="end")for(let p=b;p>=a;p--)s.push(p);else for(let p=a;p<=b;p++)s.push(p)}
     const lim=uStart(31-k);for(let p=S.start;p<lim;p++)s.push(p);
+  }else if(S.order==="custom"){
+    const seen=new Set(),add=p=>{if(p>=1&&p<=604&&!seen.has(p)){seen.add(p);s.push(p)}};
+    for(const [a,b] of (S.path&&S.path.length?S.path:[[67,114]])){
+      if(a<=b){const pa=surahPages(a)[0],pb=surahPages(b).slice(-1)[0];for(let p=pa;p<=pb;p++)add(p)}
+      else for(let x=a;x>=b;x--)surahPages(x).forEach(add)}
+    if(S.rest)for(let p=S.start;p<=604;p++)add(p);
   }else for(let p=S.start;p<=604;p++)s.push(p);
   return s;
 }
@@ -240,16 +374,16 @@ function plan(N,date){
 const hx=(pages,h)=>!h?rtext(pages):lang==="ar"?`${t().h[h-1]} ${rtext(pages)}`:`${rtext(pages)} — ${t().h[h-1]}`;
 function tasks(){
   const now=new Date(),P=plan(S.N,now),T=[],d=t().td;
-  const rj=[];for(let i=0;i<S.rj;i++)rj.push(((S.rp-1+i)%30)+1);
+  if(!S.rpH)S.rpH=((S.rp||1)-1)*2+1;const rn=Math.max(1,Math.round(S.rj*2));
   const hp=M.hizb[S.hp-1];
   const mk=(id,f,pages,txt,m,c)=>T.push({id,f,t:t().tt[id],d:pages&&pages.length?txt:null,m,c,pg:pages&&pages.length?pages[0]:null});
-  mk("pre",1,P.nw,d.pre(hx(P.nw,P.nh)),Math.ceil(15*S.ppd),15);
+  mk("pre",1,P.nw,d.pre(hx(P.nw,P.nh)),Math.ceil(15*S.ppd*SF()),15);
   mk("new",4,P.nw,d.new(hx(P.nw,P.nh)),Math.ceil(15*S.ppd));
-  mk("near",3,P.near,d.near(rtext(P.near),num(P.near.length)),P.near.length);
-  mk("far",2,P.far,d.far(rtext(P.far),num(P.far.length),t().days[wd(now)]),P.far.length);
+  mk("near",3,P.near,d.near(rtext(P.near),num(P.near.length)),Math.ceil(P.near.length*SF()));
+  mk("far",2,P.far,d.far(rtext(P.far),num(P.far.length),t().days[wd(now)]),Math.ceil(P.far.length*SF()));
   mk("week",1,P.week,d.week(rtext(P.week)),10);
-  mk("read",0,[jStart(rj[0])],d.read(rj.map(num)),20*S.rj);
-  mk("listen",0,[hp],d.listen(num(S.hp),num(Math.ceil(S.hp/2))),10);
+  mk("read",0,[M.hizb[S.rpH-1]],d.read(hzText(S.rpH,rn)),Math.ceil(20*S.rj*SF()));
+  mk("listen",0,[hp],d.listen(num(S.hp),hzText(S.hp,1)),10);
   mk("night",1,P.night,d.night(hx(P.night,P.ngh)),25,10);
   return{T,P};
 }
@@ -259,7 +393,7 @@ const listenBtn=(s,label)=>SA?`<button class="btn" data-play="${s}">▶ ${label}
 const recUrl=s=>`https://surahquran.com/sheikh-${REC[(S&&S.rec)||"ayman"]}-sora-${s}-mp3-en.html`;
 function render(){
   const x=t();document.documentElement.lang=lang;document.documentElement.dir=x.dir;
-  document.getElementById("h-title").textContent=x.title;document.getElementById("h-sub").textContent=x.sub;
+  document.getElementById("h-title").textContent=x.title;document.getElementById("h-sub").textContent=x.sub;document.getElementById("h-brand").textContent=x.brand;document.getElementById("h-eyebrow").textContent=x.eyebrow;document.getElementById("forts-h").textContent=x.fortsH;document.getElementById("forts-sub").textContent=x.fortsSub;document.getElementById("hero-cta").innerHTML=`<button class="btn pri" data-go-today="1">${x.ctaGo}</button><button class="btn" data-v="mushaf">${x.ctaMu}</button>`;document.getElementById("theme-btn").setAttribute("aria-label",isDark()?x.themeL:x.themeD);
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   document.getElementById("nav").innerHTML=Object.entries(x.tabs).map(([k,v])=>`<button data-v="${k}" class="${view===k?"on":""}">${v}</button>`).join("");
   document.getElementById("v-method").innerHTML=METHOD[lang];
@@ -273,7 +407,7 @@ function render(){
   h+=eff.map(k=>{
     const isT=tm.id===k.id,lv=isT?tm.left:k.m*60,cn=td.cnt[k.id]||0;
     const sura=k.pg?M.first[k.pg-1]:null;
-    return `<article class="task ${k.ok?"done":""}"><div class="when"><b>${num(k.m)}</b><small>${x.min}</small></div>
+    return `<article class="task ${k.ok?"done":""}" data-f="${k.f}"><div class="when"><b>${num(k.m)}</b><small>${x.min}</small></div>
 <div><span class="chip">${x.fortN[k.f]}</span><h3>${k.t}</h3></div>
 <p>${k.d?`<span class="pg">${k.d}</span>`:`<em class="none">${x.none}</em>`}</p>
 ${k.d?`<div class="acts">${k.pg?`<button class="btn" data-go="${k.pg}">${x.open}</button>${listenBtn(sura,x.listen+": "+esc(sname(sura)))}`:""}
@@ -285,14 +419,21 @@ ${k.c?`<button class="btn" data-ct="${k.id}">${x.rep}</button><span class="cnt">
   :`<div class="finish"><p>${allOk?x.allDone:x.closeHint}</p><button class="btn ok" id="close">${x.close}</button></div>`;
   if(S.log&&S.log.length)h+=`<p class="hist">${x.hist(num(S.log.length),esc(S.log[S.log.length-1].date))}</p>`;
   document.getElementById("v-today").innerHTML=h;
-  renderWeek();renderMushaf();if(!TS)renderTest();
+  renderWeek();renderMushaf();if(!TS)renderTest();renderHeart();
 }
+const FORD=[0,1,4,3,2],FIMG={0:1,1:2,4:3,3:4,2:5};
+function streak(){const L=(S&&S.log)||[];if(!L.length)return 0;const set=new Set(L.map(e=>e.date));let d=new Date(),n=0;if(!set.has(dkey(d)))d.setDate(d.getDate()-1);while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function renderHead(eff,P){
   const x=t();
-  const fill=[0,1,2,3,4].map(f=>{const g=eff.filter(k=>k.f===f);return g.length?g.filter(k=>k.ok).length/g.length:0});
-  document.getElementById("forts").innerHTML=fill.map((v,i)=>{const y=80-62*v;return`<div class="fort"><svg viewBox="0 0 60 84" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M6 82V18h8v-8h8v8h6v-8h8v8h6v-8h8v8h8v64z"/></clipPath></defs><path d="M6 82V18h8v-8h8v8h6v-8h8v8h6v-8h8v8h8v64z" fill="#ffffff14" stroke="#c8963e" stroke-width="1.5"/><rect clip-path="url(#c${i})" x="0" y="${y}" width="60" height="84" fill="#c8963e"/><path d="M24 82v-14a6 6 0 0 1 12 0v14" fill="#0f3d33"/></svg>${x.forts[i]}</div>`}).join("");
+  const st=[0,1,2,3,4].map(f=>{const g=eff.filter(k=>k.f===f);return{f,tot:g.length,ok:g.filter(k=>k.ok).length}});
+  const allOk=S&&eff.length&&eff.every(k=>k.ok);
+  document.getElementById("hero").classList.toggle("lit",!!allOk);
+  document.getElementById("forts").innerHTML=FORD.map(f=>{const s_=st[f],v=s_.tot?s_.ok/s_.tot:0,lit=S&&s_.tot&&s_.ok===s_.tot,n=FIMG[f];
+    return`<button class="fcard ${lit?"lit":""}" data-ff="${f}"><span class="fcount">${num(s_.ok)}/${num(s_.tot)}</span><div class="fimg"><img class="nt" src="assets/mini${n}-day.webp" alt="" loading="lazy"><img class="lt" src="assets/mini${n}-day_lit.webp" alt="" loading="lazy"></div><span class="fnum">${x.fortN[f]}</span><span class="fname">${x.forts[f]}</span><div class="fbar"><i style="width:${(100*v).toFixed(0)}%"></i></div></button>`}).join("");
   const pr=document.getElementById("prog");
-  if(S&&P){const tot=P.q.length,n=Math.min(S.N,tot);pr.innerHTML=`${x.prog(num(n),num(tot),num(Math.floor(n/20)))}<div class="bar"><i style="width:${(100*n/tot).toFixed(1)}%"></i></div>`}else pr.innerHTML="";
+  if(S&&P){const tot=P.q.length,n=Math.min(S.N,tot),done=eff.filter(k=>k.ok).length;
+    const items=[[num(n),x.st.pages,`<div class="bar"><i style="width:${(100*n/tot).toFixed(1)}%"></i></div>`],[num(Math.floor(n/20)),x.st.juz,""],[`${num(done)}/${num(eff.length)}`,allOk?x.allLit:x.st.today,""],[num(streak()),x.st.streak,""],[num((S.surahs||[]).length),x.st.surahs,""]];
+    pr.innerHTML=items.map(([b,l,e])=>`<div class="stat"><b>${b}</b><span>${l}</span>${e}</div>`).join("")}else pr.innerHTML="";
 }
 function renderWeek(){
   const x=t(),rows=[],base=new Date(),short=p=>p.length?runs(p).map(([a,b])=>num(a)+(b>a?"–"+num(b):"")).join(lang==="ar"?"، ":", "):"—";
@@ -318,6 +459,7 @@ ${testMode?`<p class="note">${x.testHint}</p>`:""}
 <div class="mushaf ${testMode?"test":""}" id="mq" lang="ar" dir="rtl">${PAGES?"":x.loading}</div>
 ${tafOn?`<div class="taf"><div class="mbar"><h3>${x.tafH}</h3><select id="tsel" aria-label="${x.tafH}"><option value="ar" ${tafKey()==="ar"?"selected":""}>${x.tafAr}</option><option value="tr" ${tafKey()==="tr"?"selected":""}>${x.tafTr}</option></select></div><p class="note">${x.tafHint}</p><div id="mtf" lang="${tafKey()}" dir="${tafKey()==="ar"?"rtl":"ltr"}">${TAF[tafKey()]?"":x.tafLoading}</div><p class="note">${tafKey()==="ar"?x.tafSrc:x.tafSrcTr}</p></div>`:""}
 <div class="audio"><h3>${x.audio} · ${esc(t().rec[S?S.rec:"ayman"])}</h3><div class="acts">${sur.map(s=>listenBtn(s,esc(sname(s)))).join("")}</div><p class="note">${SA?x.audioNoteSA:x.audioNote}</p></div>
+<div class="audio" id="rpbox"><h3>${x.rpH}</h3>${SA?rpPanel():`<p class="note">${x.rpOnly}</p>`}</div>
 <p class="note">${x.src}</p>`;
   if(!PAGES){loadPages();return}
   const box=document.getElementById("mq");let para=null;
@@ -329,6 +471,7 @@ ${tafOn?`<div class="taf"><div class="mbar"><h3>${x.tafH}</h3><select id="tsel" 
     const n=document.createElement("span");n.className="n";n.textContent="۝"+ard(a);sp.appendChild(n);
     para.appendChild(sp);para.appendChild(document.createTextNode(" "));
   });
+  rpMark();
   const groups=[];
   if(tafOn){const k=tafKey(),TD=TAF[k];if(!TD){loadTaf(k);return}
     const tb=document.getElementById("mtf"),pg=PAGES[mp-1],tx=TD[mp-1],rtl=k==="ar";
@@ -348,29 +491,38 @@ ${tafOn?`<div class="taf"><div class="mbar"><h3>${x.tafH}</h3><select id="tsel" 
     fin();
   }
 }
-function renderSettings(){
+function renderSettings(){PD=null;
   const x=t().set,s=S||DEF,root=document.getElementById("v-settings");
   const o=(v,l,c)=>`<option value="${v}" ${String(c)===String(v)?"selected":""}>${l}</option>`;
   root.innerHTML=`<form id="f"><fieldset><legend>${x.g1}</legend>
-<label>${x.order}<select id="s-order">${o("back",x.back,s.order)}${o("fwd",x.fwd,s.order)}</select></label>
+<label>${x.order}<select id="s-order">${o("custom",x.custom,s.order)}${o("back",x.back,s.order)}${o("fwd",x.fwd,s.order)}</select></label>
+<div id="custopts" style="display:${s.order==="custom"?"grid":"none"};gap:10px"><p class="note" style="margin:0">${x.pathH}</p><div id="prows">${pathRows()}</div>
+<div class="acts"><button class="btn" type="button" id="p-add">${x.pathAdd}</button></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="s-rest" style="width:20px;height:20px;min-height:0" ${s.rest?"checked":""}> ${x.rest}</label></div>
 <div id="backopts" ${s.order==="back"?"":"hidden"} style="display:${s.order==="back"?"grid":"none"};gap:12px">
 <label>${x.k} <small>${x.kh}</small><input id="s-k" type="number" min="1" max="30" value="${s.k}"></label>
 <label>${x.inner}<select id="s-inner">${o("end",x.end,s.inner)}${o("beg",x.beg,s.inner)}</select></label></div>
 <label>${x.start} <small>${x.starth}</small><input id="s-start" type="number" min="1" max="604" value="${s.start}"></label>
 <label>${x.n} <small>${x.nh}</small><input id="s-n" type="number" min="0" max="604" step="0.5" value="${s.N}"></label>
+<label>${x.speed} <small>${x.speedh}</small><select id="s-speed">${o("hadr",x.sp.hadr,s.speed||"hadr")}${o("tadwir",x.sp.tadwir,s.speed||"hadr")}${o("tahqiq",x.sp.tahqiq,s.speed||"hadr")}</select></label>
 <label>${x.ppd}<select id="s-ppd">${o(0.5,x.ph,s.ppd)}${o(1,x.p1,s.ppd)}${o(2,x.p2,s.ppd)}</select></label>
 <p class="note" id="s-prev"></p></fieldset>
 <fieldset><legend>${x.g2}</legend>
-<label>${x.rj}<select id="s-rj">${o(2,x.r2,s.rj)}${o(1,x.r1,s.rj)}</select></label>
-<label>${x.rp}<input id="s-rp" type="number" min="1" max="30" value="${s.rp}"></label>
+<label>${x.rj}<select id="s-rj">${o(2,x.r2,s.rj)}${o(1,x.r1,s.rj)}${o(0.5,x.rh,s.rj)}</select></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>${x.rp}<input id="s-rp" type="number" min="1" max="30" value="${Math.ceil((s.rpH||((s.rp||1)-1)*2+1)/2)}"></label><label>${x.rph}<select id="s-rph">${o(1,x.h1o,(s.rpH||1)%2?1:2)}${o(2,x.h2o,(s.rpH||1)%2?1:2)}</select></label></div>
 <label>${x.hp}<input id="s-hp" type="number" min="1" max="60" value="${s.hp}"></label>
 <label>${x.rec}<select id="s-rec">${o("ayman",t().rec.ayman,s.rec)}${o("wadie",t().rec.wadie,s.rec)}${o("minshawi",t().rec.minshawi,s.rec)}</select></label></fieldset>
 <div class="acts"><button class="btn pri" type="submit">${x.save}</button><button class="btn" type="button" id="reset">${x.reset}</button></div>
 <p class="note" id="s-msg" role="status"></p></form>${SA?`<fieldset style="margin-top:16px;max-width:560px"><legend>${x.bk}</legend><p class="note" style="margin:0">${x.bkH}</p><div class="acts"><button class="btn pri" type="button" id="bk-save">${x.bkSave}</button><button class="btn" type="button" id="bk-load">${x.bkLoad}</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div><p class="note" id="bk-msg" role="status"></p></fieldset>`:""}`;
   preview();
 }
+let PD=null;
+function pathRows(){const s=S||DEF;if(!PD)PD=JSON.parse(JSON.stringify(s.path&&s.path.length?s.path:[[67,77],[78,114]]));const x=t().set;
+  const opt=v=>Array.from({length:114},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===v?"selected":""}>${num(n)}. ${esc(sname(n))}</option>`).join("");
+  return PD.map(([a,b],i)=>`<div class="acts prow" data-i="${i}" style="margin:0;align-items:end"><b style="min-width:1.5em">${num(i+1)}.</b><label style="flex:1 1 140px">${x.pFrom}<select class="p-a">${opt(a)}</select></label><label style="flex:1 1 140px">${x.pTo}<select class="p-b">${opt(b)}</select></label>${PD.length>1?`<button class="btn" type="button" data-prm="${i}" aria-label="${x.pDel}">✕</button>`:""}</div>`).join("")}
+function readPath(){const r=[...document.querySelectorAll("#prows .prow")].map(d=>[+d.querySelector(".p-a").value,+d.querySelector(".p-b").value]);if(r.length)PD=r;return PD}
 function readForm(){const g=id=>document.getElementById(id).value;const st=Math.min(604,Math.max(1,+g("s-start")||3));
-  return{order:g("s-order"),k:Math.min(30,Math.max(1,+g("s-k")||5)),inner:g("s-inner"),start:st,N:Math.max(0,Math.round((+g("s-n")||0)*2)/2),ppd:+g("s-ppd"),rj:+g("s-rj"),rp:Math.min(30,Math.max(1,+g("s-rp")||1)),hp:Math.min(60,Math.max(1,+g("s-hp")||1)),rec:g("s-rec")}}
+  return{order:g("s-order"),k:Math.min(30,Math.max(1,+g("s-k")||5)),inner:g("s-inner"),start:st,N:Math.max(0,Math.round((+g("s-n")||0)*2)/2),ppd:+g("s-ppd"),rj:+g("s-rj"),rp:Math.min(30,Math.max(1,+g("s-rp")||1)),rpH:(Math.min(30,Math.max(1,+g("s-rp")||1))-1)*2+(+g("s-rph")===2?2:1),hp:Math.min(60,Math.max(1,+g("s-hp")||1)),rec:g("s-rec"),speed:g("s-speed"),path:readPath(),rest:document.getElementById("s-rest").checked}}
 function preview(){const el=document.getElementById("s-prev");if(!el)return;const keep=S;S=Object.assign({},DEF,S||{},readForm());const q=seq();S=keep;
   el.textContent=q.length?t().set.preview(rtext([q[0]]),rtext(q.slice(1,3)),num(q.length)):""}
 const fmt=s=>{s=Math.max(0,Math.round(s));return num(Math.floor(s/60))+":"+num(String(s%60).padStart(2,"0"))};
@@ -378,7 +530,7 @@ function tick(){tm.left=(tm.end-Date.now())/1000;const el=document.getElementByI
   if(tm.left<=0){tm.left=0;tm.run=false;clearInterval(tm.iv);render();return}
   if(el)el.textContent=fmt(tm.left)}
 let view=S?"today":"settings";
-function showView(v){view=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));if(v==="mushaf"&&!PAGES)loadPages();if(v==="test")renderTest();window.scrollTo(0,0)}
+function showView(v){view=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));if(v==="mushaf"&&!PAGES)loadPages();if(v==="test")renderTest();if(v==="heart")renderHeart();}
 /* الحفظ: هذا الجهاز + حساب Claude */
 let db=null,uid=null,cloud="local",wq=Promise.resolve(),wt=null;
 const docPath=()=>"data/users/"+uid+"/state";
@@ -400,6 +552,47 @@ async function initCloud(){
     cloud="cloud";renderSync();
   }catch(e){db=null;cloud="local";renderSync()}
 }
+/* القلب */
+let HG=null;
+const HPATH=["M637 250L635 246L625 237L613 231L598 227L561 227L543 230L526 235L512 243L502 259L479 290L473 301L473 306L477 306L488 297L508 285L527 279L545 276L591 275L614 280L628 288L632 288L632 274L637 255Z","M485 302L486 307L496 319L517 330L543 326L545 323L554 324L566 322L568 319L577 320L579 318L600 319L618 325L629 318L634 313L639 304L637 299L627 289L606 280L589 277L558 277L528 281L508 287L495 294Z","M641 356L637 340L626 328L611 321L594 318L566 319L564 322L552 324L543 323L541 326L530 327L515 331L509 330L467 346L469 353L477 363L484 368L502 376L561 361L587 362L600 367L610 376L631 366Z","M613 383L604 372L592 366L574 363L554 365L507 377L474 390L465 396L466 401L470 407L482 417L497 424L515 429L519 429L528 422L548 414L566 415L574 419L581 426L597 419L600 416L600 413L604 412L607 409L607 406L611 405L618 399Z","M724 399L717 399L711 401L675 420L627 426L607 432L585 445L573 457L573 461L579 461L587 458L603 458L648 468L675 468L686 466L700 461L715 453L712 426L714 417L719 408L724 403Z","M743 442L737 442L699 462L681 468L657 470L641 468L602 459L589 459L571 465L561 474L552 490L549 499L548 519L559 524L580 537L594 552L599 564L606 593L612 607L617 607L618 601L626 586L634 563L648 539L661 525L673 516L713 495L717 491L728 475L743 447Z","M903 366L891 365L880 362L836 365L819 369L795 379L795 383L798 385L812 405L816 419L821 419L832 414L883 402L886 390L890 382L898 373L903 370Z","M812 407L797 384L794 382L782 382L750 392L734 395L721 406L716 415L714 424L714 437L717 449L722 449L742 439L765 432L800 426L814 422L814 413Z","M882 404L877 404L864 409L832 416L803 427L768 433L747 439L732 470L723 484L723 488L729 488L748 479L778 469L809 462L826 460L834 456L839 456L854 451L885 447L881 431Z","M850 496L850 492L832 483L816 465L800 466L776 472L737 487L737 491L747 493L748 495L755 497L757 500L761 501L763 504L766 504L767 507L771 507L772 511L778 517L780 517L783 522L786 523L786 527L788 529L792 529L796 520L811 507L830 500Z","M969 484L934 486L905 494L886 497L850 497L834 500L815 506L806 511L798 519L792 531L792 537L797 549L799 566L810 579L813 581L817 581L818 571L823 560L835 549L846 544L885 540L916 534L942 534L958 538L964 538L964 533L960 524L960 507L963 496L969 488Z","M420 271L417 271L406 277L381 282L351 286L327 285L335 309L336 333L339 335L348 336L352 332L360 328L384 323L414 313Z","M414 316L403 318L383 326L359 331L348 338L346 334L335 334L335 344L328 370L324 379L330 382L339 377L351 373L388 369L403 374L409 379L411 383L414 383L416 380L416 371L413 361Z","M410 383L403 376L391 372L353 375L332 382L318 393L307 415L304 427L309 427L323 420L365 418L378 420L390 424L396 428L400 428L406 405L411 393Z","M306 429L300 435L292 453L278 469L277 476L282 476L293 470L306 467L331 468L361 474L370 481L371 488L366 501L356 519L356 524L371 525L377 523L378 521L384 521L390 518L391 515L394 515L399 511L399 499L391 475L391 464L398 439L398 431L396 429L386 424L370 420L328 421L315 424Z","M367 481L359 476L324 470L305 470L292 473L275 482L263 492L262 497L258 499L252 506L252 512L247 515L245 525L247 526L247 530L251 530L260 525L275 521L306 520L324 523L333 526L341 531L345 531L364 497L367 488Z","M342 533L335 528L319 523L282 522L262 526L244 535L234 544L216 571L198 605L192 619L192 624L196 624L205 613L205 607L211 600L217 600L234 586L255 578L286 577L295 579L310 586L316 591L319 596L323 596L327 586L332 560L342 537Z","M318 595L305 584L285 578L263 578L251 580L232 588L223 595L195 627L179 655L177 661L177 671L175 672L174 681L175 689L178 690L175 707L175 719L179 719L193 693L208 672L215 672L223 668L243 648L249 645L269 627L279 623L302 622L313 612L319 604Z","M448 501L445 504L442 511L442 524L446 532L454 540L464 545L481 549L489 549L496 539L522 513L522 508L516 501L506 495L496 492L471 492L459 495Z","M482 566L481 579L491 579L519 575L537 576L572 582L584 586L598 594L603 594L597 564L590 549L573 534L528 514L523 514L495 541L488 551Z","M402 547L403 555L414 573L417 585L453 581L479 580L481 565L486 554L486 550L471 548L455 541L445 531L442 526L441 511L435 512L405 541Z","M503 578L506 591L506 607L501 622L501 628L522 625L573 626L593 630L611 640L616 639L619 632L617 620L606 600L599 594L578 585L555 580L531 577Z","M501 579L482 582L450 583L425 586L426 612L420 633L416 640L416 644L451 643L466 647L479 655L483 655L486 647L500 624L504 611L505 594Z","M485 660L496 672L506 679L565 679L570 678L583 670L588 662L596 654L611 645L611 641L599 633L581 628L548 626L514 627L504 629L496 633L486 649Z","M423 588L418 587L392 594L365 598L349 605L340 614L340 622L344 634L349 643L355 648L366 652L383 652L412 646L419 633L424 616L425 596Z","M559 690L559 692L565 692L574 689L576 690L569 710L569 713L572 713L585 687L585 700L592 716L592 726L595 726L601 723L617 720L659 721L666 715L677 714L686 709L690 704L692 698L691 687L694 681L689 676L675 668L649 661L643 661L639 665L631 669L614 669L601 673L599 672L602 669L609 666L629 665L640 660L619 660L605 662L588 667L578 676L566 681Z","M710 705L706 700L702 700L700 719L698 724L693 723L693 708L688 708L678 715L660 722L613 722L602 724L592 728L587 736L586 743L593 749L598 758L604 781L609 781L619 773L630 769L656 766L666 763L680 753L693 750L700 746L703 741L716 730L715 717Z","M740 755L737 748L727 738L723 738L721 741L717 741L716 733L711 733L696 749L684 752L665 764L654 767L628 770L616 775L608 782L607 788L612 796L623 805L648 815L655 815L663 807L677 800L694 797L718 796L733 790L737 785L741 775Z","M751 782L741 779L733 791L720 797L706 799L690 799L672 803L663 808L657 814L657 817L669 824L679 834L685 844L687 853L698 855L713 855L717 843L726 835L724 831L731 825L733 825L739 819L742 813L749 807L749 804L751 803Z","M800 814L776 796L761 796L750 798L751 801L748 803L748 806L741 812L738 818L723 830L725 834L717 841L714 847L714 852L710 857L725 867L735 871L739 871L752 867L767 860L784 856L793 851L801 841L803 826Z","M708 563L708 576L710 581L719 590L730 597L736 603L740 610L744 610L748 605L757 599L777 591L800 587L812 588L812 584L784 556L771 552L760 550L732 550L717 555Z","M744 610L743 617L748 631L750 644L755 644L759 641L771 638L797 637L839 643L847 648L852 648L851 640L841 619L830 603L819 591L811 589L793 589L776 592L753 602Z","M744 659L745 664L762 673L769 675L799 676L810 674L829 674L848 677L860 684L864 684L864 679L853 654L846 647L838 644L796 638L769 639L756 643L750 647Z","M733 676L733 681L746 687L769 701L776 709L780 719L786 719L815 713L834 712L860 715L867 718L873 723L877 723L877 717L869 694L860 684L848 678L828 675L773 677L760 673L746 665L741 665Z","M782 720L782 727L785 732L794 759L798 759L805 753L816 749L838 749L871 757L879 761L884 766L888 766L886 751L881 733L875 724L866 718L849 714L812 714Z","M800 757L797 761L797 768L802 783L807 792L816 801L834 810L842 816L845 816L846 819L850 821L850 823L855 829L860 832L860 836L863 837L863 842L868 843L880 830L884 822L889 805L891 784L890 774L886 766L880 761L873 758L839 750L814 750Z","M632 810L623 806L615 800L593 802L571 809L554 817L541 826L535 837L533 846L553 852L569 854L593 850L611 850L612 841L620 832L619 828L623 825L627 817L632 813Z","M611 842L611 850L623 855L627 859L678 859L684 857L683 845L674 830L655 818L634 811L627 815L622 824L619 826L619 831L616 833Z","M584 742L570 743L551 749L537 757L529 767L528 782L539 824L543 824L554 816L573 807L596 800L610 798L610 794L605 786L600 773L597 757L592 748Z","M535 816L526 781L525 764L523 757L519 752L505 751L488 756L452 759L445 787L446 795L456 790L460 790L462 793L495 793L496 794L493 796L494 806L496 806L498 803L503 804L505 806L503 809L505 816L504 823L521 821Z","M505 804L494 804L493 798L497 795L497 793L464 793L461 789L451 791L447 794L444 793L442 812L435 825L418 844L418 847L428 850L442 850L487 840L498 839L502 828L499 827L505 824Z","M440 732L437 728L430 725L418 727L409 733L395 748L382 754L360 761L353 765L346 772L338 790L338 796L343 796L347 793L360 789L381 789L413 798L427 806L435 815L439 815L443 788L451 760L451 756L444 746Z","M337 800L337 807L340 820L339 843L356 843L390 849L408 848L416 845L436 821L434 813L422 803L412 798L388 791L371 789L357 790L348 793Z","M233 697L227 713L227 721L232 731L242 744L257 749L296 749L306 753L311 757L314 757L314 752L319 736L321 733L324 733L329 720L330 705L334 696L320 690L290 685L266 685L242 689Z","M405 716L392 709L386 711L372 711L369 709L369 706L362 705L363 711L360 714L358 709L352 702L330 704L328 712L329 718L317 749L317 764L331 780L341 781L344 773L354 763L395 747L416 727Z","M191 810L195 810L208 801L219 797L234 798L254 804L269 804L301 791L316 791L329 796L334 796L334 791L332 784L327 776L310 757L301 752L290 750L259 751L249 749L244 746L240 746L238 754L232 762L217 771L203 775L196 780L191 793Z","M335 800L327 795L317 792L299 792L272 804L259 805L257 807L253 822L251 847L267 851L291 851L317 845L337 843L339 835L339 820Z","M256 805L228 798L217 798L206 802L187 816L174 840L173 849L177 849L185 843L199 838L214 838L250 847L251 829L256 811Z","M631 866L625 858L611 852L593 852L577 856L563 856L552 853L546 853L540 860L536 869L536 884L545 901L556 904L583 905L599 901L619 900L627 892L631 885Z","M460 857L457 865L457 876L463 897L484 897L500 901L542 901L542 897L535 884L534 874L538 863L544 855L544 851L516 843L491 842L470 846L464 851Z","M464 848L437 853L426 852L418 849L408 849L401 851L373 849L368 862L369 879L375 890L381 896L384 896L398 904L412 904L461 898L461 892L456 876L456 867L458 860L464 852Z","M371 847L360 845L336 844L319 846L287 853L272 853L268 867L268 876L270 884L273 889L286 900L308 900L344 893L374 893L374 888L370 883L367 874L367 864L371 853Z","M171 857L170 884L172 892L177 892L182 889L191 887L211 888L231 893L257 893L271 891L271 886L267 876L270 852L250 849L214 839L198 839L184 844L178 848Z","M725 874L712 870L703 862L694 858L685 858L677 861L660 859L631 861L631 866L633 870L633 881L629 890L622 898L622 902L662 902L676 907L689 917L694 917L712 901L717 888L725 878Z","M818 827L819 840L817 842L815 849L799 861L793 869L789 869L783 874L775 884L772 894L773 910L779 919L787 922L805 922L817 919L847 919L854 921L865 929L870 936L875 949L879 949L881 937L880 904L867 877L867 871L822 827Z","M757 891L752 891L742 896L709 903L687 925L680 939L680 944L694 946L715 946L769 936L768 924L759 905Z","M584 943L605 949L619 949L661 944L677 944L689 923L689 917L675 907L663 903L628 904L621 902L606 901L584 905L588 922Z","M491 924L491 935L495 944L513 949L536 949L566 943L580 943L586 932L586 915L582 906L562 906L541 902L510 902L501 903L494 914Z","M499 901L483 898L467 898L410 905L400 905L401 923L396 934L396 939L425 947L444 947L476 941L491 942L490 924L499 906Z","M399 905L387 898L372 894L343 894L307 901L287 901L288 915L285 926L282 931L282 936L294 937L318 943L332 944L355 943L393 938L399 928L400 923Z","M174 894L174 905L185 947L189 947L195 939L208 935L227 937L254 937L266 935L280 935L286 921L286 903L279 894L273 892L255 894L233 894L206 888L190 888L181 890Z","M780 933L778 945L770 972L770 979L773 982L783 986L793 986L815 978L838 976L851 979L856 982L862 989L866 989L875 964L874 952L870 947L846 939L836 933L827 931L792 931Z","M767 938L760 938L751 941L715 947L661 945L608 950L608 954L618 972L621 983L640 986L676 988L694 984L732 980L732 978L736 974L742 963L748 957L761 951L765 947L767 943Z","M515 974L515 983L549 990L573 989L603 982L618 982L617 971L606 950L586 944L564 944L547 948L523 951L518 962Z","M521 950L508 949L491 943L472 942L442 948L417 947L416 959L419 971L426 982L458 987L473 987L493 983L513 982L515 969L521 956Z","M422 982L422 977L418 970L415 959L416 945L400 940L378 940L342 945L317 944L311 956L307 970L307 976L327 977L373 985Z","M189 955L197 973L205 986L212 995L216 995L230 985L249 979L273 976L305 976L309 960L315 948L315 943L295 938L279 936L253 938L228 938L207 936L198 938L190 944Z","M862 990L855 982L849 979L838 977L813 979L792 987L783 987L773 982L769 982L757 1018L757 1023L783 1021L821 1024L830 1026L837 1030L843 1036L847 1036L862 999Z","M758 979L716 982L688 986L677 989L668 989L667 998L670 1023L684 1023L718 1029L735 1029L738 1021L749 1010L755 1000L758 987Z","M559 1026L603 1026L617 1024L638 1028L656 1028L668 1025L669 1017L666 990L620 983L603 983L568 990L561 1010Z","M456 988L453 1004L455 1022L469 1026L486 1028L535 1029L558 1025L560 1010L566 995L566 991L541 990L514 983L501 983L473 988Z","M344 998L344 1009L347 1018L365 1025L376 1027L396 1027L429 1021L454 1022L452 1004L455 987L432 983L408 983L389 986L370 986L352 983L348 988Z","M216 995L217 1002L237 1022L246 1025L269 1025L285 1021L321 1016L345 1017L343 1000L345 993L349 987L349 982L336 979L316 977L260 978L237 983L220 991Z","M733 1060L733 1064L744 1064L767 1060L793 1061L808 1065L824 1075L829 1075L842 1048L843 1038L840 1033L836 1030L822 1025L783 1022L761 1023L754 1025L746 1033L738 1047Z","M657 1028L657 1033L660 1041L658 1061L691 1065L697 1068L703 1075L708 1075L718 1068L730 1065L735 1054L735 1041L733 1030L718 1030L690 1025L668 1025Z","M658 1036L655 1029L638 1029L617 1025L609 1025L594 1028L561 1027L558 1028L544 1041L537 1055L537 1063L564 1068L588 1068L623 1061L656 1061L659 1051Z","M555 1027L548 1027L535 1030L471 1028L464 1037L460 1046L458 1061L482 1067L495 1067L511 1063L535 1063L536 1055L543 1042L555 1031Z","M469 1026L446 1022L417 1023L393 1028L377 1028L364 1026L363 1042L358 1051L351 1058L351 1062L370 1066L399 1066L437 1059L456 1060L460 1044L469 1031Z","M363 1026L362 1024L347 1019L313 1018L259 1027L238 1025L238 1030L252 1062L257 1070L262 1070L268 1065L275 1062L295 1058L323 1061L347 1061L356 1053L362 1043Z","M826 1077L808 1066L799 1063L785 1061L765 1061L722 1067L713 1071L704 1078L693 1098L693 1104L705 1107L721 1108L749 1103L775 1103L792 1106L808 1112L813 1112L818 1105L826 1083Z","M581 1091L587 1103L601 1104L621 1109L639 1108L667 1101L691 1102L695 1092L703 1080L703 1076L700 1071L696 1068L688 1065L677 1065L647 1061L621 1062L583 1069L581 1076Z","M480 1085L480 1099L514 1103L538 1108L550 1108L571 1103L583 1102L583 1097L580 1090L581 1069L564 1069L538 1064L510 1064L494 1068L488 1068Z","M485 1068L456 1061L426 1061L405 1066L377 1068L371 1082L370 1098L377 1104L411 1099L424 1100L442 1104L453 1104L469 1100L478 1099L479 1086L485 1073Z","M261 1072L261 1078L266 1090L269 1105L277 1106L306 1099L321 1098L337 1100L357 1096L369 1096L369 1087L375 1072L375 1067L352 1063L336 1063L315 1060L292 1059L271 1064L263 1069Z","M721 1109L721 1118L719 1126L713 1136L713 1141L727 1144L763 1144L772 1146L785 1153L789 1153L795 1146L810 1119L810 1114L796 1108L775 1104L749 1104Z","M627 1110L627 1117L629 1123L627 1140L656 1140L671 1137L711 1139L718 1127L720 1119L720 1109L705 1108L682 1102L660 1103L638 1109Z","M544 1109L544 1115L546 1120L545 1140L581 1138L598 1141L620 1141L625 1140L628 1123L626 1113L624 1110L594 1104L570 1104L556 1108Z","M450 1105L450 1118L454 1137L542 1140L545 1134L545 1119L542 1109L491 1101L468 1101Z","M370 1120L370 1133L375 1135L388 1137L422 1138L452 1137L452 1128L449 1118L448 1105L425 1101L402 1101L377 1105Z","M376 1103L373 1100L366 1097L357 1097L340 1101L307 1100L284 1104L270 1109L268 1114L269 1132L275 1145L281 1152L285 1152L294 1143L315 1135L369 1134L369 1120L376 1107Z","M691 1175L723 1180L736 1185L744 1194L744 1208L748 1208L762 1194L778 1174L784 1164L786 1155L779 1150L765 1145L737 1146L693 1139L694 1162L691 1169Z","M692 1139L670 1138L657 1141L616 1142L617 1157L612 1172L612 1176L626 1182L630 1182L637 1178L648 1175L689 1174L693 1162Z","M539 1143L539 1175L553 1173L611 1174L615 1164L616 1152L614 1143L579 1139L563 1139Z","M465 1139L462 1159L459 1167L459 1174L500 1172L516 1175L524 1179L529 1179L537 1176L537 1141Z","M385 1138L382 1154L384 1170L403 1170L420 1173L428 1176L456 1175L458 1171L463 1148L463 1139Z","M285 1152L285 1158L290 1167L315 1195L319 1195L328 1186L338 1181L357 1175L382 1170L381 1153L384 1137L375 1135L314 1136L303 1139L293 1144Z","M615 1202L615 1215L618 1216L691 1211L709 1215L718 1220L725 1228L725 1230L730 1230L740 1214L743 1204L743 1194L738 1187L728 1182L720 1180L701 1178L691 1175L647 1176L628 1183L621 1190Z","M528 1207L547 1206L557 1208L590 1208L609 1214L613 1214L615 1200L620 1191L625 1186L625 1182L615 1177L602 1174L552 1174L539 1176L527 1180Z","M526 1181L514 1175L500 1173L481 1173L447 1177L435 1177L430 1190L431 1208L438 1211L456 1211L471 1208L493 1208L507 1210L526 1208L527 1205Z","M432 1177L403 1171L378 1171L367 1173L332 1184L319 1195L319 1200L327 1214L332 1219L336 1219L339 1216L349 1212L392 1206L417 1206L430 1208L429 1191L432 1183Z","M623 1217L624 1236L622 1244L635 1244L658 1248L682 1261L690 1260L702 1252L716 1246L725 1237L724 1228L717 1220L710 1216L699 1213L671 1213Z","M534 1208L535 1233L533 1243L562 1250L589 1250L606 1246L619 1245L621 1243L623 1237L623 1225L621 1218L618 1216L606 1214L591 1209Z","M440 1223L440 1238L442 1244L466 1247L485 1247L511 1243L531 1243L534 1234L533 1209L524 1209L517 1211L472 1209L456 1212L447 1212L443 1214Z","M442 1212L418 1207L392 1207L348 1213L337 1218L336 1225L341 1232L345 1244L355 1263L359 1263L365 1257L373 1253L388 1249L418 1245L440 1245L439 1224Z","M573 1293L584 1298L597 1298L629 1288L660 1288L666 1285L673 1278L681 1267L681 1262L672 1255L662 1250L645 1246L612 1246L594 1250L579 1251L580 1273L573 1289Z","M464 1258L462 1268L464 1281L469 1281L478 1277L493 1275L529 1275L547 1279L566 1290L572 1290L579 1274L579 1258L576 1251L563 1251L551 1249L536 1244L511 1244L487 1248L468 1248Z","M466 1248L457 1246L420 1246L386 1250L366 1257L359 1264L359 1268L365 1281L370 1284L406 1294L434 1296L447 1292L462 1284L461 1267L466 1253Z","M439 1295L439 1299L469 1309L484 1309L502 1304L525 1303L553 1312L567 1312L585 1303L584 1298L576 1296L548 1280L529 1276L495 1276L478 1278L466 1282L451 1291Z","M641 1289L627 1289L597 1298L566 1313L554 1313L539 1307L524 1304L509 1304L484 1310L469 1310L450 1302L435 1298L411 1296L405 1294L399 1294L399 1298L410 1310L415 1320L420 1338L424 1338L433 1332L443 1329L459 1329L471 1332L495 1344L508 1355L514 1367L519 1368L527 1355L547 1338L562 1331L581 1329L602 1309L618 1303L633 1295L641 1294Z","M603 1340L598 1335L592 1332L581 1330L562 1332L550 1337L538 1345L523 1361L518 1371L513 1393L550 1393L566 1390L583 1383L590 1377L606 1353L606 1346Z","M422 1341L422 1351L428 1365L433 1371L445 1379L462 1387L478 1391L510 1393L515 1381L515 1371L513 1364L508 1356L499 1347L488 1340L469 1332L459 1330L441 1330L429 1334Z","M502 678L476 654L464 648L449 645L427 645L412 647L390 653L375 654L375 657L383 665L383 669L385 671L383 673L382 671L374 667L372 664L365 663L361 666L356 662L353 665L349 674L350 685L353 691L362 700L381 703L389 707L401 705L443 706L466 702L485 693L496 684L501 682Z"];
+const HPOS=[[1,580,255],[2,562,297],[3,556,344],[4,542,391],[5,670,444],[7,647,486],[8,849,381],[9,761,411],[10,797,447],[11,799,484],[12,859,518],[13,381,302],[14,378,349],[15,366,396],[16,353,439],[17,303,502],[18,287,549],[19,262,605],[20,480,516],[21,540,554],[22,444,558],[23,555,607],[24,466,610],[25,549,650],[26,375,617],[27,630,700],[28,641,742],[29,678,781],[30,709,815],[31,772,836],[32,749,574],[33,778,611],[34,805,656],[35,825,696],[36,841,734],[37,844,778],[39,587,823],[40,649,838],[41,566,781],[42,489,784],[43,470,819],[44,412,769],[45,382,819],[46,278,725],[47,353,742],[48,267,776],[49,297,820],[50,224,823],[51,582,876],[52,497,871],[54,420,875],[55,326,873],[56,228,870],[57,670,882],[58,825,892],[59,731,921],[60,634,924],[61,534,924],[62,449,921],[63,342,920],[64,237,915],[65,831,961],[66,677,963],[67,562,964],[68,470,964],[69,369,962],[70,253,959],[71,816,1002],[72,716,1002],[73,601,1006],[74,491,1006],[75,395,1004],[76,287,1000],[77,797,1042],[78,688,1044],[79,599,1046],[80,492,1044],[81,409,1044],[82,303,1042],[83,766,1084],[84,641,1084],[85,536,1084],[86,428,1083],[87,324,1081],[88,764,1124],[89,675,1122],[90,581,1124],[91,497,1122],[92,411,1120],[93,328,1120],[94,741,1161],[95,655,1161],[96,578,1159],[97,505,1159],[98,424,1159],[99,337,1159],[100,680,1194],[101,564,1192],[102,474,1192],[103,389,1192],[104,674,1231],[105,576,1230],[106,481,1230],[107,384,1231],[108,631,1266],[109,525,1264],[110,425,1266],[111,516,1291],[112,509,1324],[113,562,1359],[114,474,1359],[26,432,678]],HMISS=[6,38,53];
+function heartGeom(){if(HG)return HG;
+  const pts=[];for(let i=0;i<720;i++){const a=i/720*2*Math.PI,x=16*Math.sin(a)**3,y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));pts.push([x,y])}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+  const W=600,H=560,pad=8,k=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+  const P=pts.map(([x,y])=>[pad+(x-x0)*k+((W-2*pad)-(x1-x0)*k)/2,pad+(y-y0)*k]);
+  const top=Math.min(...P.map(p=>p[1])),bot=Math.max(...P.map(p=>p[1]));
+  const xs=y=>{const r=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if((a[1]<=y&&b[1]>y)||(b[1]<=y&&a[1]>y))r.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))}r.sort((m,n)=>m-n);const sg=[];for(let i=0;i+1<r.length;i+=2)sg.push([r[i],r[i+1]]);return sg};
+  const R=13,rh=(bot-top)/R,rows=[];
+  for(let r=0;r<R;r++){const ya=top+r*rh,yb=ya+rh,ym=r===R-1?ya+rh*.28:(ya+yb)/2;let sg=xs(ym);
+    sg=sg.map(([a,b])=>{let A=a,B=b;[ya+.5,ya+rh*.25,yb-rh*.25,yb-.5].forEach(y=>xs(y).forEach(([c,d])=>{if(d>a&&c<b){A=Math.min(A,c);B=Math.max(B,d)}}));const m=rh*.12;return{c:[a+m,b-m],g:[A,B]}});
+    rows.push({ya,yb,ym,sg:sg.reverse()})}
+  const segs=[];rows.forEach(r=>r.sg.forEach(q=>segs.push({r,c:q.c,g:q.g,len:Math.max(1,q.c[1]-q.c[0])})));
+  const tot=segs.reduce((m,x)=>m+x.len,0);let left=114;
+  segs.forEach(x=>{x.raw=114*x.len/tot;x.n=Math.max(1,Math.floor(x.raw))});left=114-segs.reduce((m,x)=>m+x.n,0);
+  [...segs].sort((a,b)=>(b.raw-b.n)-(a.raw-a.n)).forEach(x=>{if(left>0){x.n++;left--}});
+  while(left<0){const x=[...segs].sort((a,b)=>b.n-a.n)[0];x.n--;left++}
+  const cells=[];let sn=1;
+  segs.forEach(x=>{const [a,b]=x.c,w=(b-a)/x.n;for(let i=0;i<x.n;i++){const r=i===0?x.g[1]:b-i*w,l=i===x.n-1?x.g[0]:b-(i+1)*w;cells.push({s:sn++,x:l,y:x.r.ya,w:r-l,h:x.r.yb-x.r.ya,tx:b-(i+.5)*w,tw:w,ty:x.r.ym})}});
+  HG={d:"M"+P.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z",cells};return HG}
+function surahPages(s){const r=[];for(let p=1;p<=604;p++)if(M.first[p-1]<=s&&M.last[p-1]>=s)r.push(p);return r}
+function suggested(){if(!S)return[];const mem=new Set(seq().slice(0,Math.floor(S.N))),done=new Set(S.surahs||[]),r=[];
+  for(let s=1;s<=114;s++)if(!done.has(s)&&surahPages(s).every(p=>mem.has(p)))r.push(s);return r}
+function renderHeart(){const root=document.getElementById("v-heart");if(!root)return;const x=t().hr;
+  const done=new Set(S&&S.surahs||[]),sug=new Set(suggested()),n=done.size,pct=Math.round(100*n/114);
+  const marks=HPOS.map(([s,cx,cy])=>{const rx=(SN[s-1].length*10.5+26)/2,on=done.has(s),cls=on?"on":sug.has(s)?"sug":"";
+    return `<g class="m ${cls}" data-sur="${s}"><title>${esc(sname(s))}</title><path d="${HPATH[HPOS.findIndex(p=>p[1]===cx&&p[2]===cy)]}"/>${on?`<circle class="tk" cx="${cx-rx+2}" cy="${cy-14}" r="10"/><path class="tkp" d="M${cx-rx-3} ${cy-14} l4 4 l7 -8"/>`:""}</g>`}).join("");
+  root.innerHTML=`<div class="hwrap"><div class="himg"><img src="heart.jpg" alt="${x.h}" width="1122" height="1402"><svg viewBox="0 0 1122 1402" role="group" aria-label="${x.h}">${marks}</svg></div>
+<div class="acts" style="justify-content:center;margin-top:8px"><span class="note" style="margin:0">${x.miss}</span>${HMISS.map(s=>`<button class="btn ${done.has(s)?"ok":sug.has(s)?"":""}" data-sur="${s}">${esc(sname(s))}${done.has(s)?" ✓":""}</button>`).join("")}</div>
+<div class="day" style="justify-content:center;margin-top:8px"><h2>${x.h}</h2></div>
+<p style="text-align:center;margin:0"><b>${x.prog(num(n),num(pct))}</b></p><div class="bar" style="background:var(--line);max-width:420px;margin:8px auto"><i style="width:${pct}%"></i></div>
+${n===114?`<p class="finish" style="justify-content:center"><span>${x.full}</span></p>`:""}
+<div class="leg"><span><i style="background:#e0a63a"></i>${x.legend[0]}</span><span><i style="border:2px dashed var(--gold)"></i>${x.legend[1]}</span></div>
+<p class="note" style="text-align:center">${x.hint}</p>
+${sug.size&&S?`<div class="acts" style="justify-content:center"><span class="note" style="margin:0">${x.sug(num(sug.size))}</span><button class="btn ok" id="h-sug">${x.sugBtn}</button></div>`:""}
+<details style="margin-top:12px"><summary class="btn" style="display:inline-flex">${x.list}</summary><div class="slist">${Array.from({length:114},(_,i)=>i+1).map(s=>`<button class="${done.has(s)?"on":sug.has(s)?"sug":""}" data-sur="${s}">${num(s)}. ${esc(sname(s))}${done.has(s)?" ✓":""}</button>`).join("")}</div></details></div>`;
+  if(S&&S.heartOpen){const dt=root.querySelector("details");if(dt)dt.open=true}}
+function toggleSurah(s){if(!S)return;const a=new Set(S.surahs||[]);a.has(s)?a.delete(s):a.add(s);S.surahs=[...a].sort((m,n)=>m-n);save();renderHeart()}
 /* السَّبر */
 let FLAT=null,TS=null;
 const TC=()=>Object.assign({scope:"mem",from:582,to:604,count:10,types:["complete","blank","next","prev","surah"]},S&&S.testCfg||{});
@@ -454,7 +647,25 @@ ${done&&!auto&&TS.self==null?`<button class="btn ok" data-self="1">${x.right}</b
 ${done&&(auto||TS.self!=null)?`${auto?`<b>${TS.pick!=null&&(q.ty==="blank"?q.opts[TS.pick]===q.right:q.opts[TS.pick]===q.right)?x.ok:""}</b>`:""}<button class="btn pri" id="t-next">${TS.i+1<TS.qs.length?x.nextQ:x.finish}</button>`:""}</div>`;
 }
 function tAnswer(ok){const q=TS.qs[TS.i],F=flat();if(ok)TS.score++;else{TS.wrong.push(F[q.k].p);if(q.ap)TS.wrong.push(q.ap)}}
-function play(s){const rk=(S&&S.rec)||"ayman",a=document.getElementById("pl-a"),p=document.getElementById("player");
+let RP=null,RPC={from:0,to:-1,each:3,all:1,rec:null};
+function rpPanel(){const x=t().mu;if(!PAGES)return"";const pg=PAGES[mp-1],last=pg.length-1;
+  if(RPC.page!==mp){RPC.page=mp;RPC.from=0;RPC.to=last}
+  const opt=(v)=>pg.map(([s,a],i)=>`<option value="${i}" ${i===v?"selected":""}>${esc(sname(s))} ${num(a)}</option>`).join("");
+  const rk=RPC.rec||((S&&S.rec)==="minshawi"?"minshawi":(S&&S.rec)==="ayman"?"ayman":"minshawi");
+  return `<div class="rpg"><label>${x.rpFrom}<select id="rp-from">${opt(RPC.from)}</select></label><label>${x.rpTo}<select id="rp-to">${opt(Math.min(RPC.to,last))}</select></label>
+<label>${x.rpEach} (${x.rpTimes})<input id="rp-each" type="number" min="1" max="100" value="${RPC.each}"></label><label>${x.rpAll} (${x.rpTimes})<input id="rp-all" type="number" min="1" max="50" value="${RPC.all}"></label>
+<label>${x.rpRec}<select id="rp-rec"><option value="ayman" ${rk==="ayman"?"selected":""}>${t().rec.ayman}</option><option value="minshawi" ${rk==="minshawi"?"selected":""}>${t().rec.minshawi}</option></select></label></div>
+<div class="acts">${RP?`<button class="btn" id="rp-stop">${x.rpStop}</button>`:`<button class="btn pri" id="rp-go">${x.rpStart}</button>`}<span class="note" id="rp-st" style="margin:0" role="status"></span></div><p class="note">${x.rpNote}</p>`}
+function rpRead(){const g=id=>document.getElementById(id);if(!g("rp-from"))return;RPC.from=+g("rp-from").value;RPC.to=+g("rp-to").value;RPC.each=Math.max(1,Math.min(100,+g("rp-each").value||1));RPC.all=Math.max(1,Math.min(50,+g("rp-all").value||1));RPC.rec=g("rp-rec").value}
+function rpMark(){document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));if(!RP||RP.page!==mp)return;const it=RP.list[RP.ai];const el=document.querySelector('.mushaf .ay[data-i="'+it[2]+'"]');if(el){el.classList.add("playing")}
+  const st=document.getElementById("rp-st");if(st)st.textContent=t().mu.rpNow(num(it[1]),num(RP.r+1),num(RP.each),num(RP.l+1),RP.all)}
+function rpPlay(){const a=document.getElementById("pl-a"),it=RP.list[RP.ai];a.loop=false;a.src=AYA[RP.rec]+String(it[0]).padStart(3,"0")+String(it[1]).padStart(3,"0")+".mp3";
+  document.getElementById("pl-t").textContent=sname(it[0])+" "+num(it[1])+" · "+t().rec[RP.rec];document.getElementById("player").hidden=false;document.body.classList.add("playing");a.play().catch(()=>{});rpMark()}
+function rpStart(){rpRead();const pg=PAGES[mp-1],a=Math.min(RPC.from,RPC.to),b=Math.max(RPC.from,RPC.to);
+  RP={page:mp,list:pg.slice(a,b+1).map(([s,y],k)=>[s,y,a+k]),ai:0,r:0,l:0,each:RPC.each,all:RPC.all,rec:RPC.rec};rpPlay();renderMushaf()}
+function rpStop(msg){RP=null;const a=document.getElementById("pl-a");a.pause();document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));renderMushaf();const st=document.getElementById("rp-st");if(st&&msg)st.textContent=msg}
+function rpNext(){if(!RP)return;RP.r++;if(RP.r>=RP.each){RP.r=0;RP.ai++;if(RP.ai>=RP.list.length){RP.ai=0;RP.l++;if(RP.l>=RP.all){rpStop(t().mu.rpDone);return}}}rpPlay()}
+function play(s){RP=null;const rk=(S&&S.rec)||"ayman",a=document.getElementById("pl-a"),p=document.getElementById("player");
   a.src=MP3[rk]+String(s).padStart(3,"0")+".mp3";a.loop=document.getElementById("pl-loop").checked;
   document.getElementById("pl-t").textContent=sname(s)+" · "+t().rec[rk];document.getElementById("pl-ll").textContent=t().mu.loop;
   p.hidden=false;document.body.classList.add("playing");a.play().catch(()=>{})}
@@ -463,6 +674,8 @@ function backup(){const blob=new Blob([JSON.stringify(S||{},null,1)],{type:"appl
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.play){play(+b.dataset.play);return}
+  if(b.dataset.sur)return;
+  if(b.id==="h-sug"){S.surahs=[...new Set([...(S.surahs||[]),...suggested()])].sort((m,n)=>m-n);save();renderHeart();return}
   if(b.dataset.opt!=null&&TS&&!TS.done){const q=TS.qs[TS.i];TS.pick=+b.dataset.opt;TS.done=true;tAnswer(q.opts[TS.pick]===q.right);renderTest();return}
   if(b.id==="t-reveal"){TS.done=true;TS.self=null;renderTest();return}
   if(b.dataset.self!=null&&TS){TS.self=b.dataset.self==="1";tAnswer(TS.self);renderTest();return}
@@ -470,11 +683,18 @@ document.addEventListener("click",e=>{
     if(TS.i>=TS.qs.length&&S){(S.tests=S.tests||[]).push({date:dkey(new Date()),s:TS.score,n:TS.qs.length});if(S.tests.length>60)S.tests=S.tests.slice(-60);save()}
     renderTest();window.scrollTo(0,0);return}
   if(b.id==="t-again"){TS=null;renderTest();return}
-  if(b.id==="pl-x"){const a=document.getElementById("pl-a");a.pause();document.getElementById("player").hidden=true;document.body.classList.remove("playing");return}
+  if(b.id==="rp-go"){rpStart();return}
+  if(b.id==="rp-stop"){rpStop();return}
+  if(b.id==="pl-x"){RP=null;document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));const a=document.getElementById("pl-a");a.pause();document.getElementById("player").hidden=true;document.body.classList.remove("playing");return}
+  if(b.id==="p-add"){readPath();const l=PD[PD.length-1];PD.push([Math.max(1,l[0]-1),Math.max(1,l[0]-1)]);document.getElementById("prows").innerHTML=pathRows();preview();return}
+  if(b.dataset.prm!=null){readPath();PD.splice(+b.dataset.prm,1);document.getElementById("prows").innerHTML=pathRows();preview();return}
   if(b.id==="bk-save"){backup();document.getElementById("bk-msg").textContent=t().set.bkSaved;return}
   if(b.id==="bk-load"){document.getElementById("bk-file").click();return}
+  if(b.id==="theme-btn"){const nd=!isDark();try{localStorage.setItem(TKEY,nd?"dark":"light")}catch(e){}applyTheme();render();return}
+  if(b.dataset.goToday){showView("today");document.querySelector("main").scrollIntoView({behavior:"smooth"});return}
+  if(b.dataset.ff!=null){showView("today");const a=document.querySelector('#v-today .task[data-f="'+b.dataset.ff+'"]');if(a){a.scrollIntoView({behavior:"smooth",block:"center"});a.classList.remove("flash");void a.offsetWidth;a.classList.add("flash")}return}
   if(b.dataset.lang){lang=b.dataset.lang;if(S){S.lang=lang;save()}render();showView(view);return}
-  if(b.dataset.v){showView(b.dataset.v);return}
+  if(b.dataset.v){showView(b.dataset.v);if(!b.classList.contains("brand")){const m=document.querySelector("main");if(m.getBoundingClientRect().top>90)m.scrollIntoView({behavior:"smooth"})}else window.scrollTo({top:0,behavior:"smooth"});return}
   if(b.dataset.go){mp=+b.dataset.go;renderMushaf();showView("mushaf");return}
   if(b.dataset.mp){mp=Math.min(604,Math.max(1,+b.dataset.mp));renderMushaf();return}
   if(b.id==="mgo"){const v=+document.getElementById("mpi").value;if(v>=1&&v<=604){mp=v;renderMushaf()}return}
@@ -491,17 +711,18 @@ document.addEventListener("click",e=>{
     else{if(tm.id!==id||tm.left<=0){clearInterval(tm.iv);tm.id=id;tm.left=+b.dataset.m*60}
       tm.end=Date.now()+tm.left*1000;tm.run=true;clearInterval(tm.iv);tm.iv=setInterval(tick,1000)}
     render()}
-  else if(b.id==="close"){const tot=seq().length;S.prev={N:S.N,rp:S.rp,hp:S.hp};
+  else if(b.id==="close"){const tot=seq().length;S.prev={N:S.N,rp:S.rp,rpH:S.rpH,hp:S.hp};
     if(td.done.new&&S.N<tot)S.N=Math.min(tot,S.N+S.ppd);
-    S.rp=((S.rp-1+S.rj)%30)+1;S.hp=(S.hp%60)+1;td.closed=true;
+    S.rpH=((S.rpH-1+Math.max(1,Math.round(S.rj*2)))%60)+1;S.rp=Math.ceil(S.rpH/2);S.hp=(S.hp%60)+1;td.closed=true;
     (S.log=S.log||[]).push({date:td.date,N:S.N});save();render()}
   else if(b.id==="undo"&&S.prev){Object.assign(S,S.prev);S.prev=null;td.closed=false;if(S.log)S.log.pop();save();render()}
 });
-document.addEventListener("change",e=>{if(e.target.id==="t-scope"){document.getElementById("t-rng").style.display=e.target.value==="range"?"grid":"none";return}if(e.target.id==="pl-loop"){document.getElementById("pl-a").loop=e.target.checked;return}
-  if(e.target.id==="bk-file"){const f=e.target.files[0];if(!f)return;f.text().then(tx=>{const v=JSON.parse(tx);if(!v||typeof v.N!=="number"||!v.start)throw 0;S=v;lang=S.lang||lang;save();mp=null;render();showView("today")}).catch(()=>{document.getElementById("bk-msg").textContent=t().set.bkErr});return}if(e.target.id==="tsel"){tsel=e.target.value;renderMushaf();return}if(e.target.id==="s-order"){const o=document.getElementById("backopts"),on=e.target.value==="back";o.hidden=!on;o.style.display=on?"grid":"none"}if(e.target.closest&&e.target.closest("#f"))preview()});
+document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#rpbox")){rpRead();return}if(e.target.id==="t-scope"){document.getElementById("t-rng").style.display=e.target.value==="range"?"grid":"none";return}if(e.target.id==="pl-loop"){document.getElementById("pl-a").loop=e.target.checked;return}
+  if(e.target.id==="bk-file"){const f=e.target.files[0];if(!f)return;f.text().then(tx=>{const v=JSON.parse(tx);if(!v||typeof v.N!=="number"||!v.start)throw 0;S=v;lang=S.lang||lang;save();mp=null;render();showView("today")}).catch(()=>{document.getElementById("bk-msg").textContent=t().set.bkErr});return}if(e.target.id==="tsel"){tsel=e.target.value;renderMushaf();return}if(e.target.id==="s-order"){document.getElementById("custopts").style.display=e.target.value==="custom"?"grid":"none";const o=document.getElementById("backopts"),on=e.target.value==="back";o.hidden=!on;o.style.display=on?"grid":"none"}if(e.target.closest&&e.target.closest("#f"))preview()});
 document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#f"))preview()});
 document.addEventListener("keydown",e=>{if(e.target.id==="mpi"&&e.key==="Enter"){e.preventDefault();document.getElementById("mgo").click()}});
-document.addEventListener("click",e=>{const a=e.target.closest(".test .ay");if(a){a.classList.toggle("show");return}
+document.addEventListener("click",e=>{const hs=e.target.closest("[data-sur]");if(hs){if(!S){showView("settings");return}const dt=hs.closest("details");if(S)S.heartOpen=!!dt;toggleSurah(+hs.dataset.sur);return}
+  const a=e.target.closest(".test .ay");if(a){a.classList.toggle("show");return}
   const y=e.target.closest(".mushaf .ay");if(y&&tafOn){const el=document.getElementById("tf-"+(y.dataset.g||y.dataset.i));if(el){document.querySelectorAll(".tf.hl").forEach(z=>z.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"start"})}}});
 document.addEventListener("submit",e=>{if(e.target.id==="tf"){e.preventDefault();const g=id=>document.getElementById(id).value,x=t().ts;
     const c={scope:g("t-scope"),from:+g("t-from")||1,to:+g("t-to")||604,count:+g("t-count"),types:[...document.querySelectorAll('input[name="t-ty"]:checked')].map(i=>i.value)};
@@ -513,6 +734,7 @@ document.addEventListener("submit",e=>{if(e.target.id==="tf"){e.preventDefault()
   const v=readForm();S=Object.assign(S||{log:[]},v,{lang});const tot=seq().length;S.N=Math.min(S.N,tot);
   save();mp=null;render();showView("today");});
 render();showView(view);
+{const a=document.getElementById("pl-a");if(a)a.addEventListener("ended",()=>{if(RP)rpNext()})}
 setTimeout(initCloud,0);
 }
 </script>
